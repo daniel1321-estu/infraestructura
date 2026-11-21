@@ -1,0 +1,29 @@
+services:
+  chroma:
+    image: chromadb/chroma:1.0.21
+    restart: unless-stopped
+    volumes:
+      - ./data/chroma:/chroma/chroma
+    expose:
+      - "8000"
+
+  llm:
+    # Servidor llama.cpp con el GGUF ajustado (se activa en la fase de despliegue).
+    image: ghcr.io/ggml-org/llama.cpp:server
+    restart: unless-stopped
+    command: ["-m", "/models/modelo-ajustado.gguf", "--host", "0.0.0.0", "--port", "8080", "-c", "4096"]
+    volumes:
+      - ./models:/models:ro
+    expose:
+      - "8080"
+    profiles: ["llm"]   # arranca con: docker compose --profile llm up -d
+
+  agent:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    depends_on:
+      - chroma
+    volumes:
+      - ./traces:/app/traces
+      - ./corpus:/app/corpus

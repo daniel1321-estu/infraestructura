@@ -1,0 +1,21 @@
+# Secretos
+.env
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Datos pesados / generados
+data/chroma/
+models/
+*.gguf
+*.safetensors
+traces/*.jsonl
+
+# SO / editor
+.DS_Store
+.vscode/
+.idea/
