@@ -17,17 +17,27 @@ def _req(name: str) -> str:
     return value
 
 
+def _bool(name: str, default: bool) -> bool:
+    v = os.getenv(name)
+    if v is None or v.strip() == "":
+        return default
+    return v.strip().lower() in ("1", "true", "si", "sí", "yes")
+
+
 @dataclass(frozen=True)
 class Settings:
     telegram_token: str
     classifier_base_url: str
     classifier_api_key: str
     classifier_model: str
+    classifier_reasoning_effort: str
     embeddings_provider: str
     embeddings_model: str
     llm_base_url: str
     llm_model: str
     llm_api_key: str
+    redactor_backend: str          # "classifier" (API, mientras no hay modelo ajustado) | "llm" (modelo ajustado)
+    query_translation: bool
     chroma_host: str
     chroma_port: int
     chroma_collection: str
@@ -43,11 +53,14 @@ def load_settings(require_secrets: bool = True) -> Settings:
         classifier_base_url=os.getenv("CLASSIFIER_BASE_URL", ""),
         classifier_api_key=get("CLASSIFIER_API_KEY"),
         classifier_model=get("CLASSIFIER_MODEL"),
+        classifier_reasoning_effort=os.getenv("CLASSIFIER_REASONING_EFFORT", "low"),
         embeddings_provider=os.getenv("EMBEDDINGS_PROVIDER", "local"),
-        embeddings_model=os.getenv("EMBEDDINGS_MODEL", "intfloat/multilingual-e5-small"),
+        embeddings_model=os.getenv("EMBEDDINGS_MODEL", "intfloat/multilingual-e5-base"),
         llm_base_url=os.getenv("LLM_BASE_URL", "http://localhost:8080/v1"),
         llm_model=os.getenv("LLM_MODEL", "modelo-ajustado"),
         llm_api_key=os.getenv("LLM_API_KEY", "none"),
+        redactor_backend=os.getenv("REDACTOR_BACKEND", "classifier"),
+        query_translation=_bool("QUERY_TRANSLATION", True),
         chroma_host=os.getenv("CHROMA_HOST", "localhost"),
         chroma_port=int(os.getenv("CHROMA_PORT", "8000")),
         chroma_collection=os.getenv("CHROMA_COLLECTION", "corpus_infra"),

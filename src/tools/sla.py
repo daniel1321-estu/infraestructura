@@ -64,11 +64,17 @@ def _evaluar(expr, profundidad: int = 0) -> Decimal:
     return _porcentaje_a_fraccion(expr)
 
 
+METODO_SLA = ("serie: A = A1 x A2 x ... x An (todos deben funcionar); "
+              "paralelo: A = 1 - (1-A1)(1-A2)...(1-An) (basta que uno funcione)")
+METODO_DOWNTIME = "downtime = (1 - disponibilidad) x duración del periodo (año = 365 días; mes = año/12)"
+
+
 def sla_compuesto(expresion) -> dict:
     """expresion: número | {"serie": [...]} | {"paralelo": [...]}"""
     fraccion = _evaluar(expresion)
     pct = fraccion * 100
-    return {"disponibilidad_pct": float(pct), "disponibilidad_texto": _formato_pct(pct), **_downtime(fraccion)}
+    return {"disponibilidad_pct": float(pct), "disponibilidad_texto": _formato_pct(pct),
+            "metodo": METODO_SLA, **_downtime(fraccion)}
 
 
 def _formato_pct(pct: Decimal) -> str:
@@ -105,7 +111,7 @@ def _humano(minutos: Decimal) -> str:
 
 def downtime(disponibilidad_pct) -> dict:
     fraccion = _porcentaje_a_fraccion(disponibilidad_pct)
-    return {"disponibilidad_texto": _formato_pct(fraccion * 100), **_downtime(fraccion)}
+    return {"disponibilidad_texto": _formato_pct(fraccion * 100), "metodo": METODO_DOWNTIME, **_downtime(fraccion)}
 
 
 def disponibilidad_desde_downtime(minutos, periodo: str) -> dict:
@@ -117,7 +123,8 @@ def disponibilidad_desde_downtime(minutos, periodo: str) -> dict:
     if minutos < 0 or Decimal(str(minutos)) > total:
         raise ErrorValidacion(f"Los minutos deben estar entre 0 y {float(total):.2f} para el periodo '{periodo}'.")
     fraccion = 1 - Decimal(str(minutos)) / total
-    return {"disponibilidad_pct": float(fraccion * 100), "disponibilidad_texto": _formato_pct(fraccion * 100)}
+    return {"disponibilidad_pct": float(fraccion * 100), "disponibilidad_texto": _formato_pct(fraccion * 100),
+            "metodo": "disponibilidad = 1 - minutos_de_caida / minutos_del_periodo"}
 
 
 def ejecutar_herramienta(args: dict) -> dict:

@@ -1,24 +1,40 @@
-"""Bot de Telegram con long polling. Por ahora solo hace eco (paso 1: comprobar el canal)."""
+"""Bot de Telegram (long polling). Llama a la lógica de decisión del agente."""
+import asyncio
+import logging
+
 from telegram import Update
 from telegram.constants import ChatAction
 from telegram.ext import Application, CommandHandler, ContextTypes, MessageHandler, filters
 
+from src.agent.decidir import MSG_SALUDO, responder
 from src.config import load_settings
 
+logging.basicConfig(level=logging.INFO)
 settings = load_settings(require_secrets=False)
 
 
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    await update.message.reply_text(
-        "Hola. Soy el agente de Infraestructura de TI: responsabilidad compartida, "
-        "SLA compuesto e IAM. (Versión inicial: aún en construcción.)"
-    )
+    await update.message.reply_text(MSG_SALUDO)
 
 
 async def mensaje(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    await update.message.chat.send_action(ChatAction.TYPING)
-    # TODO (pasos siguientes): aquí se llamará a agent.decidir(...)
-    await update.message.reply_text(f"Recibí: {update.message.text}")
+    chat = update.message.chat
+
+    async def escribiendo() -> None:
+        while True:
+            await chat.send_action(ChatAction.TYPING)
+            await asyncio.sleep(4)
+
+    tarea = asyncio.create_task(escribiendo())
+    try:
+        resultado = await asyncio.to_thread(responder, update.message.text)
+        texto = resultado["respuesta"]
+    except Exception:
+        logging.exception("Error procesando el mensaje")
+        texto = "Ocurrió un error procesando tu mensaje. Intenta de nuevo."
+    finally:
+        tarea.cancel()
+    await update.message.reply_text(texto[:4000])
 
 
 def main() -> None:
