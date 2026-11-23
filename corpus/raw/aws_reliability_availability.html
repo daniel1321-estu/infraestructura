@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+    <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>Availability - Reliability Pillar</title><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="assets_root" content="/assets" /><meta name="target_state" content="availability" /><meta name="default_state" content="availability" /><link rel="icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="shortcut icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="canonical" href="https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html" /><link rel="alternate" type="text/markdown" href="https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.md" title="Markdown version" /><meta name="description" content="Availability (also known as service availability) is both a commonly used metric to quantitatively measure resiliency, as well as a target resiliency objective." /><meta name="deployment_region" content="IAD" /><meta name="product" content="Reliability Pillar" /><meta name="guide" content="AWS Well-Architected Framework" /><meta name="abstract" content="The focus of this paper is the reliability pillar of the AWS Well-Architected Framework. It provides guidance to help customers apply best practices in the design, delivery, and maintenance of AWS environments." /><meta name="guide-locale" content="en_us" /><meta name="tocs" content="toc-contents.json" /><link rel="canonical" href="https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/wellarchitected/latest/reliability-pillar/availability.html" hreflang="id-id" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/wellarchitected/latest/reliability-pillar/availability.html" hreflang="id" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/wellarchitected/latest/reliability-pillar/availability.html" hreflang="de-de" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/wellarchitected/latest/reliability-pillar/availability.html" hreflang="de" /><link rel="alternate" href="https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html" hreflang="en-us" /><link rel="alternate" href="https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html" hreflang="en" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/wellarchitected/latest/reliability-pillar/availability.html" hreflang="es-es" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/wellarchitected/latest/reliability-pillar/availability.html" hreflang="es" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/wellarchitected/latest/reliability-pillar/availability.html" hreflang="fr-fr" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/wellarchitected/latest/reliability-pillar/availability.html" hreflang="fr" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/wellarchitected/latest/reliability-pillar/availability.html" hreflang="it-it" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/wellarchitected/latest/reliability-pillar/availability.html" hreflang="it" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/wellarchitected/latest/reliability-pillar/availability.html" hreflang="ja-jp" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/wellarchitected/latest/reliability-pillar/availability.html" hreflang="ja" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/wellarchitected/latest/reliability-pillar/availability.html" hreflang="ko-kr" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/wellarchitected/latest/reliability-pillar/availability.html" hreflang="ko" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/wellarchitected/latest/reliability-pillar/availability.html" hreflang="pt-br" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/wellarchitected/latest/reliability-pillar/availability.html" hreflang="pt" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_cn/wellarchitected/latest/reliability-pillar/availability.html" hreflang="zh-cn" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_tw/wellarchitected/latest/reliability-pillar/availability.html" hreflang="zh-tw" /><link rel="alternate" href="https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html" hreflang="x-default" /><meta name="feedback-folder" content="897c6ffe-3c12-4691-9c85-dc23b20eabd4" /><meta name="this_doc_product" content="Reliability Pillar" /><meta name="this_doc_guide" content="AWS Well-Architected Framework" /><head xmlns="http://www.w3.org/1999/xhtml"> <script defer="" src="/assets/r/awsdocs-doc-page.2.0.0.js"></script><link href="/assets/r/awsdocs-doc-page.2.0.0.css" rel="stylesheet"/></head>
+<script defer="" id="awsc-panorama-bundle" type="text/javascript" src="https://prod.pa.cdn.uis.awsstatic.com/panorama-nav-init.js" data-config="{'appEntity':'aws-documentation','region':'us-east-1','service':'wellarchitected'}"></script><meta id="panorama-serviceSubSection" value="AWS Well-Architected Framework" /><meta id="panorama-serviceConsolePage" value="Availability" /></head><body class="awsdocs awsui"><div class="awsdocs-container"><p><a href="availability.md">View a markdown version of this page</a></p><awsdocs-header></awsdocs-header><awsui-app-layout id="app-layout" class="awsui-util-no-gutters" ng-controller="ContentController as $ctrl" header-selector="awsdocs-header" navigation-hide="false" navigation-width="$ctrl.navWidth" navigation-open="$ctrl.navOpen" navigation-change="$ctrl.onNavChange($event)" tools-hide="$ctrl.hideTools" tools-width="$ctrl.toolsWidth" tools-open="$ctrl.toolsOpen" tools-change="$ctrl.onToolsChange($event)"><div id="guide-toc" dom-region="navigation"><awsdocs-toc></awsdocs-toc></div><div id="main-column" dom-region="content" tabindex="-1"><awsdocs-view class="awsdocs-view"><div id="awsdocs-content"><head><title>Availability - Reliability Pillar</title><meta name="pdf" content="/pdfs/wellarchitected/latest/reliability-pillar/wellarchitected-reliability-pillar.pdf#availability" /><meta name="rss" content="wellarchitected-reliability-pillar.rss" /><meta name="forums" content="https://repost.aws/topics/TA5g9gZfzuQoWLsZ3wxihrgw" /><meta name="feedback" content="https://docs.aws.amazon.com/forms/aws-doc-feedback?feedback_destination_id=897c6ffe-3c12-4691-9c85-dc23b20eabd4&amp;topic_url=https://docs.aws.amazon.com/en_us/wellarchitected/latest/reliability-pillar/availability.html" /><meta name="feedback-yes" content="feedbackyes.html?topic_url=https://docs.aws.amazon.com/en_us/wellarchitected/latest/reliability-pillar/availability.html" /><meta name="feedback-no" content="feedbackno.html?topic_url=https://docs.aws.amazon.com/en_us/wellarchitected/latest/reliability-pillar/availability.html" /><script type="application/ld+json">
+{
+    "@context" : "https://schema.org",
+    "@type" : "BreadcrumbList",
+    "itemListElement" : [
+      {
+        "@type" : "ListItem",
+        "position" : 1,
+        "name" : "AWS",
+        "item" : "https://aws.amazon.com"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 2,
+        "name" : "AWS Well-Architected",
+        "item" : "https://aws.amazon.com/architecture/well-architected/"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 3,
+        "name" : "AWS Well-Architected Framework",
+        "item" : "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 4,
+        "name" : "Reliability",
+        "item" : "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/reliability.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 5,
+        "name" : "Definitions",
+        "item" : "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/definitions.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 6,
+        "name" : "Availability",
+        "item" : "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/definitions.html"
+      }
+    ]
+}
+</script></head><body><div id="main"><div style="display: none"><a href="/pdfs/wellarchitected/latest/reliability-pillar/wellarchitected-reliability-pillar.pdf#availability" target="_blank" rel="noopener noreferrer" title="Open PDF"></a></div><div id="breadcrumbs" class="breadcrumb"><a href="/index.html">Documentation</a><a href="https://aws.amazon.com/architecture/well-architected/">AWS Well-Architected</a><a href="welcome.html">AWS Well-Architected Framework</a></div><div id="main-content" class="awsui-util-container"><div id="main-col-body"><awsdocs-language-banner data-service="$ctrl.pageService"></awsdocs-language-banner><awsui-alert class="awsdocs-page-banner awsui-util-mb-l"><p>This whitepaper is for historical reference only and will be deprecated in the future.</p><p>All updated guidance and best practices now live in the <a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html">Well-Architected Framework</a> whitepaper.</p></awsui-alert><h1 class="topictitle" id="availability">Availability</h1><div class="awsdocs-page-header-container"><awsdocs-page-header></awsdocs-page-header><awsdocs-filter-selector id="awsdocs-filter-selector"></awsdocs-filter-selector></div><p>
+        <em>Availability</em> (also known as <em>service availability</em>)
+        is both a commonly used metric to quantitatively measure resiliency, as well as a target
+        resiliency objective. </p><div class="itemizedlist">
+         
+      <ul class="itemizedlist"><li class="listitem">
+          <p>
+            <b>Availability</b> is the percentage of time that a workload
+            is available for use. </p>
+        </li></ul></div><p>
+        <em>Available for use</em> means that it performs its agreed function
+        successfully when required. </p><p> This percentage is calculated over a period of time, such as a month, year, or trailing
+        three years. Applying the strictest possible interpretation, availability is reduced anytime
+        that the application isn’t operating normally, including both scheduled and unscheduled
+        interruptions. We define <em>availability</em> as follows: </p><div class="mediaobject">
+         
+          <img src="/images/wellarchitected/latest/reliability-pillar/images/availability-formula.png" class="aws-docs-img-whiteBg aws-docs-img-padding" alt="$\text{Availability} = \ \frac{\text{Available}\ \text{for}\ \text{Use}\ \text{Time}}{\text{Total}\ \text{Time}}$" style="max-width:100%" />
+         
+         
+      </div><div class="itemizedlist">
+         
+         
+         
+      <ul class="itemizedlist"><li class="listitem">
+          <p>Availability is a percentage uptime (such as 99.9%) over a period of time (commonly
+            a month or year) </p>
+        </li><li class="listitem">
+          <p> Common short-hand refers only to the “number of nines”; for example, “five nines”
+            translates to being 99.999% available </p>
+        </li><li class="listitem">
+          <p>Some customers choose to exclude scheduled service downtime (for example, planned
+            maintenance) from the <em>Total Time</em> in the formula.
+            However, this is not advised, as your users will likely want to use your service during
+            these times. </p>
+        </li></ul></div><p> Here is a table of common application availability design goals and the maximum length
+        of time that interruptions can occur within a year while still meeting the goal. The table
+        contains examples of the types of applications we commonly see at each availability tier.
+        Throughout this document, we refer to these values. </p><div class="table-container"><div class="table-contents"><table id="d0e1"><thead>
+            <tr>
+              <th> Availability </th>
+              <th> Maximum Unavailability (per year) </th>
+              <th> Application Categories </th>
+            </tr>
+          </thead>
+            <tr>
+              <td tabindex="-1">
+                99%
+              </td>
+              <td tabindex="-1"> 3 days 15 hours </td>
+              <td tabindex="-1"> Batch processing, data extraction, transfer, and load jobs </td>
+            </tr>
+            <tr>
+              <td tabindex="-1">
+                99.9%
+              </td>
+              <td tabindex="-1"> 8 hours 45 minutes </td>
+              <td tabindex="-1"> Internal tools like knowledge management, project tracking </td>
+            </tr>
+            <tr>
+              <td tabindex="-1">
+                99.95%
+              </td>
+              <td tabindex="-1"> 4 hours 22 minutes </td>
+              <td tabindex="-1"> Online commerce, point of sale </td>
+            </tr>
+            <tr>
+              <td tabindex="-1">
+                99.99%
+              </td>
+              <td tabindex="-1"> 52 minutes </td>
+              <td tabindex="-1"> Video delivery, broadcast <b>workloads</b>
+              </td>
+            </tr>
+            <tr>
+              <td tabindex="-1">
+                99.999%
+              </td>
+              <td tabindex="-1"> 5 minutes </td>
+              <td tabindex="-1"> ATM transactions, telecommunications <b>workloads</b>
+              </td>
+            </tr>
+          </table></div></div><p><b>Measuring availability based on requests.</b> For your
+        service it may be easier to count successful and failed requests instead of “time available
+        for use”. In this case the following calculation can be used: </p><div class="mediaobject">
+         
+          <img src="/images/wellarchitected/latest/reliability-pillar/images/availability-formula-requests.png" class="aws-docs-img-whiteBg aws-docs-img-padding" alt="Mathematical formula for calculating availability using successful responses divided by valid requests." data-alt-text-source="generated" style="max-width:100%" />
+         
+         
+         
+      </div><p>This is often measured for one-minute or five-minute periods. Then a monthly uptime
+        percentage (time-base availability measurement) can be calculated from the average of these
+        periods. If no requests are received in a given period it is counted at 100% available for
+        that time. </p><p>
+        <span id="dbedbedda68f9a15ACLX122"></span>
+      </p><p>
+        <b>Calculating availability with hard dependencies.</b> Many
+        systems have hard dependencies on other systems, where an interruption in a dependent system
+        directly translates to an interruption of the invoking system. This is opposed to a soft
+        dependency, where a failure of the dependent system is compensated for in the application.
+        Where such hard dependencies occur, the invoking system’s availability is the product of the
+        dependent systems’ availabilities. For example, if you have a system designed for 99.99%
+        availability that has a hard dependency on two other independent systems that each are
+        designed for 99.99% availability, the workload can theoretically achieve 99.97%
+        availability: </p><p>
+        Avail<sub>invok</sub> × Avail<sub><em>dep1</em></sub> × Avail<sub><em>dep2</em></sub>
+        = Avail<sub>workload</sub>
+      </p><p> 99.99% × 99.99% × 99.99% = 99.97% </p><p> It’s therefore important to understand your dependencies and their availability design
+        goals as you calculate your own. </p><p>
+        <b>Calculating availability with redundant components.</b> When a
+        system involves the use of independent, redundant components (for example, redundant
+        resources in different Availability Zones), the theoretical availability is computed as 100%
+        minus the product of the component failure rates. For example, if a system makes use of two
+        independent components, each with an availability of 99.9%, the effective availability of
+        this dependency is 99.9999%: </p><div class="mediaobject">
+         
+          <img src="/images/wellarchitected/latest/reliability-pillar/images/image2.png" class="aws-docs-img-whiteBg aws-docs-img-padding" alt="Diagram showing calculation of availability with redundant components in a system." data-alt-text-source="generated" style="max-width:100%" />
+         
+         
+      </div><p>
+        Avail<sub>effective</sub> = <em>Avail</em><sub>MAX</sub> − ((100%−Avail<sub>dependency</sub>)×(100%−Avail<sub>dependency</sub>)) </p><p> 99.9999% = 100% − (0.1%×0.1%) </p><p>
+        <em>Shortcut calculation</em>: If the availabilities of all components in your
+        calculation consist solely of the digit nine, then you can sum the count of the number of
+        nines digits to get your answer. In the above example two redundant, independent components
+        with three nines availability results in six nines. </p><p>
+        <b>Calculating dependency availability.</b> Some dependencies
+        provide guidance on their availability, including availability design goals for many AWS
+        services. But in cases where this isn’t available (for example, a component where the
+        manufacturer does not publish availability information), one way to estimate is to determine
+        the <b>Mean Time Between Failure (MTBF)</b> and <b>Mean Time to Recover (MTTR)</b>. An availability estimate can be
+        established by: </p><div class="mediaobject">
+         
+          <img src="/images/wellarchitected/latest/reliability-pillar/images/avail-est-formula.png" class="aws-docs-img-whiteBg aws-docs-img-padding" alt="$$\text{Avail}_{\text{EST}} = \frac{\text{MTBF}}{MTBF + MTTR}$$" style="max-width:100%" />
+         
+         
+      </div><p> For example, if the MTBF is 150 days and the MTTR is 1 hour, the availability estimate
+        is 99.97%. </p><p> For additional details, see <a href="https://docs.aws.amazon.com/whitepapers/latest/availability-and-beyond-improving-resilience/availability-and-beyond-improving-resilience.html"> Availability and Beyond: Understanding and improving the resilience of distributed
+          systems on AWS</a>, which can help you calculate your availability. </p><p>
+        <b>Costs for availability.</b> Designing applications for higher
+        levels of availability typically results in increased cost, so it’s appropriate to identify
+        the true availability needs before embarking on your application design. High levels of
+        availability impose stricter requirements for testing and validation under exhaustive
+        failure scenarios. They require automation for recovery from all manner of failures, and
+        require that all aspects of system operations be similarly built and tested to the same
+        standards. For example, the addition or removal of capacity, the deployment or rollback of
+        updated software or configuration changes, or the migration of system data must be conducted
+        to the desired availability goal. Compounding the costs for software development, at very
+        high levels of availability, innovation suffers because of the need to move more slowly in
+        deploying systems. The guidance, therefore, is to be thorough in applying the standards and
+        considering the appropriate availability target for the entire lifecycle of operating the
+        system. </p><p> Another way that costs escalate in systems that operate with higher availability design
+        goals is in the selection of dependencies. At these higher goals, the set of software or
+        services that can be chosen as dependencies diminishes based on which of these services have
+        had the deep investments we previously described. As the availability design goal increases,
+        it’s typical to find fewer multi-purpose services (such as a relational database) and more
+        purpose-built services. This is because the latter are easier to evaluate, test, and
+        automate, and have a reduced potential for surprise interactions with included but unused
+        functionality. </p><awsdocs-copyright class="copyright-print"></awsdocs-copyright><awsdocs-thumb-feedback right-edge="{{$ctrl.thumbFeedbackRightEdge}}"></awsdocs-thumb-feedback></div><noscript><div><div><div><div id="js_error_message"><p><img src="https://d1ge0kk1l5kms0.cloudfront.net/images/G/01/webservices/console/warning.png" alt="Warning" /> <strong>Javascript is disabled or is unavailable in your browser.</strong></p><p>To use the Amazon Web Services Documentation, Javascript must be enabled. Please refer to your browser's Help pages for instructions.</p></div></div></div></div></noscript><div id="main-col-footer" class="awsui-util-font-size-0"><div id="doc-conventions"><a target="_top" href="/general/latest/gr/docconventions.html">Document Conventions</a></div><div class="prev-next"><div id="previous" class="prev-link" accesskey="p" href="./resiliency-and-the-components-of-reliability.html">Resiliency, and the components of reliability</div><div id="next" class="next-link" accesskey="n" href="./disaster-recovery-dr-objectives.html">Disaster Recovery (DR) objectives</div></div></div><awsdocs-page-utilities></awsdocs-page-utilities></div><div id="quick-feedback-yes" style="display: none;"><div class="title">Did this page help you? - Yes</div><div class="content"><p>Thanks for letting us know we're doing a good job!</p><p>If you've got a moment, please tell us what we did right so we can do more of it.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?feedback_destination_id=897c6ffe-3c12-4691-9c85-dc23b20eabd4&amp;topic_url=https://docs.aws.amazon.com/en_us/wellarchitected/latest/reliability-pillar/availability.html"></awsui-button></p></div></div><div id="quick-feedback-no" style="display: none;"><div class="title">Did this page help you? - No</div><div class="content"><p>Thanks for letting us know this page needs work. We're sorry we let you down.</p><p>If you've got a moment, please tell us how we can make the documentation better.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?feedback_destination_id=897c6ffe-3c12-4691-9c85-dc23b20eabd4&amp;topic_url=https://docs.aws.amazon.com/en_us/wellarchitected/latest/reliability-pillar/availability.html"></awsui-button></p></div></div></div></body></div></awsdocs-view><div class="page-loading-indicator" id="page-loading-indicator"><awsui-spinner size="large"></awsui-spinner></div></div><div id="tools-panel" dom-region="tools"><awsdocs-tools-panel id="awsdocs-tools-panel"></awsdocs-tools-panel></div></awsui-app-layout><awsdocs-cookie-banner class="doc-cookie-banner"></awsdocs-cookie-banner></div></body></html>

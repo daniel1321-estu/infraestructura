@@ -1,0 +1,15 @@
+doc_id,titulo,entidad,url,fecha_acceso,tema,archivo
+aws_shared_resp,AWS Shared Responsibility Model,Amazon Web Services,https://aws.amazon.com/compliance/shared-responsibility-model/,2026-11-21,responsabilidad_compartida,aws_shared_resp.html
+azure_shared_resp,Shared responsibility in the cloud,Microsoft Learn,https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility,2026-11-21,responsabilidad_compartida,azure_shared_resp.html
+gcp_shared_fate,Shared responsibility and shared fate on Google Cloud,Google Cloud,https://cloud.google.com/architecture/framework/security/shared-responsibility-shared-fate,2026-11-21,responsabilidad_compartida,gcp_shared_fate.html
+nist_800_145,The NIST Definition of Cloud Computing (SP 800-145),NIST,https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf,2026-11-21,responsabilidad_compartida,nist_800_145.pdf
+sre_embracing_risk,Site Reliability Engineering - Cap. 3 Embracing Risk,Google,https://sre.google/sre-book/embracing-risk/,2026-11-21,sla_disponibilidad,sre_embracing_risk.html
+sre_slo,Site Reliability Engineering - Cap. 4 Service Level Objectives,Google,https://sre.google/sre-book/service-level-objectives/,2026-11-21,sla_disponibilidad,sre_slo.html
+aws_reliability_availability,AWS Well-Architected Reliability Pillar - Availability,Amazon Web Services,https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html,2026-11-21,sla_disponibilidad,aws_reliability_availability.html
+azure_composite_sla,Azure Well-Architected - Reliability metrics (composite SLAs),Microsoft Learn,https://learn.microsoft.com/en-us/azure/well-architected/reliability/metrics,2026-11-21,sla_disponibilidad,azure_composite_sla.html
+aws_iam_best_practices,Security best practices in IAM,Amazon Web Services,https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html,2026-11-21,iam_menor_privilegio,aws_iam_best_practices.html
+aws_policy_eval,Policy evaluation logic,Amazon Web Services,https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html,2026-11-21,iam_menor_privilegio,aws_policy_eval.html
+azure_rbac_overview,What is Azure role-based access control (Azure RBAC)?,Microsoft Learn,https://learn.microsoft.com/en-us/azure/role-based-access-control/overview,2026-11-21,iam_menor_privilegio,azure_rbac_overview.html
+azure_rbac_best,Best practices for Azure RBAC,Microsoft Learn,https://learn.microsoft.com/en-us/azure/role-based-access-control/best-practices,2026-11-21,iam_menor_privilegio,azure_rbac_best.html
+gcp_iam_overview,IAM overview,Google Cloud,https://cloud.google.com/iam/docs/overview,2026-11-21,iam_menor_privilegio,gcp_iam_overview.html
+saltzer_schroeder,The Protection of Information in Computer Systems,Saltzer & Schroeder (1975),https://web.mit.edu/Saltzer/www/publications/protection/,2026-11-21,iam_menor_privilegio,saltzer_schroeder.html
