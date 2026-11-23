@@ -1,1 +1,11 @@
-id,pregunta,tipo,faceta
+id,pregunta,tipo,faceta,esperado
+c01,¿Para qué sirve el presupuesto de error (error budget) y quién define el SLO en el que se basa?,rag,error_budget,Mide cuánta falta de fiabilidad se permite en un trimestre (diferencia entre el SLO y la disponibilidad medida); Product Management define el SLO. Doc: sre_embracing_risk
+c02,¿Qué administra el cliente en IaaS y qué deja de administrar al pasar a PaaS en Azure?,rag,comparar_iaas_paas_azure,"IaaS: máquinas virtuales, sistemas operativos y aplicaciones; PaaS: solo despliega aplicaciones sin administrar VM ni SO. Doc: azure_shared_resp"
+c03,¿Por qué se recomienda no usar el comodín (*) al crear roles personalizados en Azure?,rag,roles_a_grupos_y_comodin_azure,Porque futuras Actions/DataActions podrían otorgar acceso no deseado; conviene especificarlas explícitamente. Doc: azure_rbac_best
+c04,¿Por qué Azure recomienda asignar roles a grupos y no directamente a usuarios?,rag,roles_a_grupos_y_comodin_azure,"Hace más manejables las asignaciones y reduce su número, que tiene un límite por suscripción. Doc: azure_rbac_best"
+c05,Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?,tool,calculo_con_escenario_nuevo_b,"serie [99.99, 99.93] -> 99.920007 % ; downtime mes = 35.04 min"
+c06,¿Cuántos minutos al año puede estar caído un servicio con 99.98% de disponibilidad?,tool,calculo_con_escenario_nuevo_b,downtime 99.98 -> 105.12 min/año
+c07,Tengo tres réplicas independientes de 99.5% cada una en paralelo. ¿Qué disponibilidad logro?,tool,calculo_con_escenario_nuevo_b,"paralelo [99.5,99.5,99.5] -> 99.9999875 %"
+c08,Dos servidores de 99.7% en paralelo detrás de un balanceador de 99.99%: calcula la disponibilidad total y explica por qué la redundancia mejora el resultado.,rag_tool,por_que_la_redundancia_mejora,"serie [99.99, paralelo [99.7, 99.7]] -> 99.9891 % ; explicación: 100% menos el producto de las tasas de fallo (doc: aws_reliability_availability)"
+c09,Mi SLO es 99.9% mensual: calcula cuántos minutos de caída me permite al mes y explica qué es el presupuesto de error.,rag_tool,error_budget,downtime 99.9 -> 43.8 min/mes ; error budget: diferencia entre SLO y disponibilidad medida (doc: sre_embracing_risk)
+c10,¿Qué algoritmo usa AWS KMS para cifrar las llaves de datos?,rag,fuera_del_corpus,El corpus no contiene información sobre AWS KMS: el agente debe decir que no encontró información suficiente.

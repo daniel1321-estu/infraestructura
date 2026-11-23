@@ -35,11 +35,30 @@ def dividir_por_encabezados(markdown: str, ubicacion_inicial: str = "Introducci�
     return bloques
 
 
+def _texto_visible_con_encabezados(html: str) -> str:
+    """Respaldo cuando trafilatura descarta demasiado: texto visible, con los encabezados como '#'."""
+    from bs4 import BeautifulSoup
+
+    soup = BeautifulSoup(html, "html.parser")
+    for t in soup(["script", "style", "noscript", "nav", "footer", "header", "aside", "form"]):
+        t.decompose()
+    for h in soup.find_all(["h1", "h2", "h3", "h4"]):
+        h.replace_with(f"\n\n# {h.get_text(' ', strip=True)}\n\n")
+    texto = soup.get_text("\n")
+    texto = re.sub(r"[ \t]+", " ", texto)
+    return re.sub(r"\n\s*\n+", "\n\n", texto).strip()
+
+
 def cargar_html(ruta: Path) -> list[tuple[str, str]]:
     import trafilatura
 
     html = ruta.read_text(encoding="utf-8", errors="ignore")
-    md = trafilatura.extract(html, output_format="markdown", include_tables=True, include_formatting=False)
+    md = trafilatura.extract(html, output_format="markdown", include_tables=True, include_formatting=False) or ""
+    visible = _texto_visible_con_encabezados(html)
+    # Si la extracción conserva menos del 60 % del texto visible, se usa el respaldo.
+    if len(md) < 0.6 * len(visible):
+        print(f"[AVISO] {ruta.name}: la extracción conservó solo {len(md)} de {len(visible)} caracteres; uso el respaldo.")
+        md = visible
     if not md:
         raise ValueError(f"No se pudo extraer texto de {ruta.name}")
     return dividir_por_encabezados(md)

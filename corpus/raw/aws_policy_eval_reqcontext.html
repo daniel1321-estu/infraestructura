@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+    <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>Processing the request context - AWS Identity and Access Management</title><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="assets_root" content="/assets" /><meta name="target_state" content="reference_policies_evaluation-logic_policy-eval-reqcontext" /><meta name="default_state" content="reference_policies_evaluation-logic_policy-eval-reqcontext" /><link rel="icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="shortcut icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="canonical" href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-reqcontext.html" /><link rel="alternate" type="text/markdown" href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-reqcontext.md" title="Markdown version" /><meta name="description" content="When AWS evaluates and authorizes a request, it assembles the request information into a request context. The request context contains any information that can be used in policy evaluation." /><meta name="deployment_region" content="IAD" /><meta name="product" content="AWS Identity and Access Management" /><meta name="guide" content="User Guide" /><meta name="abstract" content="Control access to your AWS resources with user identity (authentication) and with policies that define specific permissions (authorization)." /><meta name="guide-locale" content="en_us" /><meta name="tocs" content="toc-contents.json" /><link rel="canonical" href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-reqcontext.html" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-reqcontext.html" hreflang="id-id" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-reqcontext.html" hreflang="id" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-reqcontext.html" hreflang="de-de" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-reqcontext.html" hreflang="de" /><link rel="alternate" href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-reqcontext.html" hreflang="en-us" /><link rel="alternate" href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-reqcontext.html" hreflang="en" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-reqcontext.html" hreflang="es-es" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-reqcontext.html" hreflang="es" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-reqcontext.html" hreflang="fr-fr" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-reqcontext.html" hreflang="fr" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-reqcontext.html" hreflang="it-it" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-reqcontext.html" hreflang="it" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-reqcontext.html" hreflang="ja-jp" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-reqcontext.html" hreflang="ja" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-reqcontext.html" hreflang="ko-kr" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-reqcontext.html" hreflang="ko" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-reqcontext.html" hreflang="pt-br" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-reqcontext.html" hreflang="pt" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_cn/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-reqcontext.html" hreflang="zh-cn" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_tw/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-reqcontext.html" hreflang="zh-tw" /><link rel="alternate" href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-reqcontext.html" hreflang="x-default" /><meta name="feedback-item" content="IAM" /><meta name="this_doc_product" content="AWS Identity and Access Management" /><meta name="this_doc_guide" content="User Guide" /><head xmlns="http://www.w3.org/1999/xhtml"> <script defer="" src="/assets/r/awsdocs-doc-page.2.0.0.js"></script><link href="/assets/r/awsdocs-doc-page.2.0.0.css" rel="stylesheet"/></head>
+<script defer="" id="awsc-panorama-bundle" type="text/javascript" src="https://prod.pa.cdn.uis.awsstatic.com/panorama-nav-init.js" data-config="{'appEntity':'aws-documentation','region':'us-east-1','service':'iam'}"></script><meta id="panorama-serviceSubSection" value="User Guide" /><meta id="panorama-serviceConsolePage" value="Processing the request context" /></head><body class="awsdocs awsui"><div class="awsdocs-container"><p><a href="reference_policies_evaluation-logic_policy-eval-reqcontext.md">View a markdown version of this page</a></p><awsdocs-header></awsdocs-header><awsui-app-layout id="app-layout" class="awsui-util-no-gutters" ng-controller="ContentController as $ctrl" header-selector="awsdocs-header" navigation-hide="false" navigation-width="$ctrl.navWidth" navigation-open="$ctrl.navOpen" navigation-change="$ctrl.onNavChange($event)" tools-hide="$ctrl.hideTools" tools-width="$ctrl.toolsWidth" tools-open="$ctrl.toolsOpen" tools-change="$ctrl.onToolsChange($event)"><div id="guide-toc" dom-region="navigation"><awsdocs-toc></awsdocs-toc></div><div id="main-column" dom-region="content" tabindex="-1"><awsdocs-view class="awsdocs-view"><div id="awsdocs-content"><head><title>Processing the request context - AWS Identity and Access Management</title><meta name="pdf" content="/pdfs/IAM/latest/UserGuide/iam-ug.pdf#reference_policies_evaluation-logic_policy-eval-reqcontext" /><meta name="rss" content="aws-iam-release-notes.rss" /><meta name="forums" content="https://repost.aws/tags/TAO7Z4bI5hQVWMiYFs34QhIA" /><meta name="feedback" content="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=IAM&amp;topic_url=https://docs.aws.amazon.com/en_us/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-reqcontext.html" /><meta name="feedback-yes" content="feedbackyes.html?topic_url=https://docs.aws.amazon.com/en_us/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-reqcontext.html" /><meta name="feedback-no" content="feedbackno.html?topic_url=https://docs.aws.amazon.com/en_us/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-reqcontext.html" /><meta name="keywords" content="IAM,AWS Identity and Access Management,IAM user,user,IAM group,group,IAM role,role,permission policy,trust policy,policy,access key,password,Amazon Resource Names,ARNs,IAM quotas,AWS STS quotas,VPC endpoints,SigV4,SigV4a,JSON policy elements" /><script type="application/ld+json">
+{
+    "@context" : "https://schema.org",
+    "@type" : "BreadcrumbList",
+    "itemListElement" : [
+      {
+        "@type" : "ListItem",
+        "position" : 1,
+        "name" : "AWS",
+        "item" : "https://aws.amazon.com"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 2,
+        "name" : "AWS Identity and Access Management",
+        "item" : "https://docs.aws.amazon.com/iam/index.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 3,
+        "name" : "User Guide",
+        "item" : "https://docs.aws.amazon.com/IAM/latest/UserGuide"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 4,
+        "name" : "Reference information for AWS Identity and Access Management",
+        "item" : "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 5,
+        "name" : "IAM JSON policy reference",
+        "item" : "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 6,
+        "name" : "Policy evaluation logic",
+        "item" : "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 7,
+        "name" : "Processing the request context",
+        "item" : "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+      }
+    ]
+}
+</script></head><body><div id="main"><div style="display: none"><a href="/pdfs/IAM/latest/UserGuide/iam-ug.pdf#reference_policies_evaluation-logic_policy-eval-reqcontext" target="_blank" rel="noopener noreferrer" title="Open PDF"></a></div><div id="breadcrumbs" class="breadcrumb"><a href="/index.html">Documentation</a><a href="/iam/index.html">AWS Identity and Access Management</a><a href="introduction.html">User Guide</a></div><div id="page-toc-src"><a href="#reqcontext_parc-model">Understanding the PARC model</a><a href="#reqcontext_importance">Importance of the request context</a><a href="#reqcontext_usage">How AWS uses the request context</a><a href="#reqcontext_example">Example policy evaluation using the PARC model</a></div><div id="main-content" class="awsui-util-container"><div id="main-col-body"><awsdocs-language-banner data-service="$ctrl.pageService"></awsdocs-language-banner><h1 class="topictitle" id="reference_policies_evaluation-logic_policy-eval-reqcontext">Processing the request context</h1><div class="awsdocs-page-header-container"><awsdocs-page-header></awsdocs-page-header><awsdocs-filter-selector id="awsdocs-filter-selector"></awsdocs-filter-selector></div><p>When AWS evaluates and authorizes a request, it assembles the request information into a
+            <em>request context</em>. The request context contains any information that
+        can be used in policy evaluation.</p><div class="itemizedlist">
+         
+         
+         
+         
+         
+    <ul class="itemizedlist"><li class="listitem">
+            <p><b>Principal</b> – The user, role, or federated
+                user principal that sent the request. Information about the principal includes the policies
+                that are associated with that principal. </p>
+        </li><li class="listitem">
+            <p><b>Actions</b> – One or more actions that the
+                principal wants to perform.</p>
+        </li><li class="listitem">
+            <p><b>Resources</b> – One or more AWS resource
+                objects upon which the actions or operations are performed.</p>
+        </li><li class="listitem">
+            <p><b>Resource data</b> – Data related to the
+                resource that is being requested. This can include information such as a DynamoDB table
+                name or a tag on an Amazon EC2 instance.</p>
+        </li><li class="listitem">
+            <p><b>Environment data</b> – Information about the
+                IP address, user agent, SSL enabled status, or the time of day.</p>
+        </li></ul></div><p>This information is compared against applicable policies to determine whether to allow or
+        deny the request. You can organize this property information using the
+            <b>Principal</b>, <b>Action</b>,
+            <b>Resource</b>, and <b>Condition</b> (PARC) model to better
+        understand how AWS policies are evaluated.</p>
+        <h2 id="reqcontext_parc-model">Understanding the PARC model</h2>
+        <p>The PARC model represents the request context based on the four JSON elements in the
+            policy language:</p>
+        <div class="itemizedlist">
+             
+             
+             
+             
+        <ul class="itemizedlist"><li class="listitem">
+                <p><a href="./reference_policies_elements_principal.html">Principal</a> – The
+                    entity making the request. A principal represents a human user or programmatic
+                    workload that can be authenticated and then authorized to perform actions in
+                    AWS accounts.</p>
+            </li><li class="listitem">
+                <p><a href="./reference_policies_elements_action.html">Action</a> – The
+                    operation being performed. Often the action will map to an API action.</p>
+            </li><li class="listitem">
+                <p><a href="./reference_policies_elements_resource.html">Resource</a> – The
+                    AWS resource on which the action is being performed.</p>
+            </li><li class="listitem">
+                <p><a href="./reference_policies_elements_condition.html">Condition</a> –
+                    Additional constraints that must be met for the request to be allowed.</p>
+            </li></ul></div>
+        <p>The following shows an example of how the PARC model might represent a request context:</p>
+        <pre class="programlisting"><div class="code-btn-container"></div><!--DEBUG: cli (json)--><code class="json ">Principal: AIDA123456789EXAMPLE
+Action: s3:CreateBucket
+Resource: arn:aws:s3:::amzn-s3-demo-bucket1
+Context:
+- aws:UserId=AIDA123456789EXAMPLE:BobsSession
+- aws:PrincipalAccount=123456789012
+- aws:PrincipalOrgId=o-example
+- aws:PrincipalARN=arn:aws:iam::AIDA123456789EXAMPLE:role/HR
+- aws:MultiFactorAuthPresent=true
+- aws:CurrentTime=...
+- aws:EpochTime=...
+- aws:SourceIp=...
+- aws:PrincipalTag/dept=123
+- aws:PrincipalTag/project=blue
+- aws:RequestTag/dept=123</code></pre>
+     
+        <h2 id="reqcontext_importance">Importance of the request context</h2>
+        <p>Understanding the request context and how it interacts with policy evaluation is
+            crucial for:</p>
+        <div class="itemizedlist">
+             
+             
+             
+             
+        <ul class="itemizedlist"><li class="listitem">
+                <p>Troubleshooting access issues </p>
+            </li><li class="listitem">
+                <p>Designing effective and secure policies</p>
+            </li><li class="listitem">
+                <p>Understanding the full scope of permissions granted by a policy</p>
+            </li><li class="listitem">
+                <p>Predicting the outcome of policy evaluations in different scenarios</p>
+            </li></ul></div>
+        <p>By visualizing the request context using the PARC model, you can more easily
+            understand how AWS makes authorization decisions and design your policies more
+            effectively.</p>
+     
+        <h2 id="reqcontext_usage">How AWS uses the request context</h2>
+        <p>When evaluating policies, AWS compares the information in the request context with
+            the information specified in all applicable policies. This includes identity-based
+            policies, resource-based policies, IAM permissions boundaries, Organizations SCPs,
+            Organizations RCPs, and session policies.</p>
+        <p>For each policy type, AWS uses the request context to check:</p>
+        <div class="itemizedlist">
+             
+             
+             
+        <ul class="itemizedlist"><li class="listitem">
+                <p>Whether the policy applies to the request based on the principal.</p>
+            </li><li class="listitem">
+                <p>Whether the requested action is allowed on the specified resource.</p>
+            </li><li class="listitem">
+                <p>Whether any conditions specified in the policy are met by the request
+                    context.</p>
+            </li></ul></div>
+        <p>How AWS evaluates policies depends on the types of policies that apply to the
+            request context. These policy types are available for use within a single AWS account.
+            For more information about these policy types, see <a href="./access_policies.html">Policies and permissions in AWS Identity and Access Management</a>. To learn how AWS evaluates policies for
+            cross-account access, see <a href="./reference_policies_evaluation-logic-cross-account.html">Cross-account policy evaluation logic</a>.</p>
+        <div class="itemizedlist">
+             
+             
+             
+             
+             
+             
+        <ul class="itemizedlist"><li class="listitem">
+                <p><b>AWS Organizations resource control policies (RCPs)</b>
+                    – AWS Organizations RCPs specify the maximum available permissions for resources
+                    within accounts in an organization or organizational unit (OU). RCPs apply to
+                    resources in member accounts and impact the effective permissions for
+                    principals, including the AWS account root user, regardless of whether the principals
+                    belong to your organization. RCPs don't apply to resources in the organization
+                    management account and to calls made by service-linked roles. If an RCP is
+                    present, permissions granted by identity-based and resource-based policies to
+                    resources in your member accounts are only effective if the RCP allows the
+                    action.</p>
+            </li><li class="listitem">
+                <p><b>AWS Organizations service control policies (SCPs)</b>
+                    – AWS Organizations SCPs specify the maximum available permissions for principals
+                    within accounts in an organization or organizational unit (OU). SCPs apply to
+                    principals in member accounts, including each AWS account root user. If an SCP is present,
+                    permissions granted by identity-based and resource-based policies to principals
+                    in your member accounts are only effective if the SCP allows the action. The
+                    only exceptions are principals in the organization management account and
+                    service-linked roles.</p>
+            </li><li class="listitem">
+                <p><b>Resource-based policies</b> –
+                    Resource-based policies grant permissions for principals specified in the
+                    policy. The permissions define what the principal can do with the resource to
+                    which the policy is attached.</p>
+            </li><li class="listitem">
+                <p><b>Permissions boundaries</b> – Permissions
+                    boundaries are a feature that sets the maximum permissions that an
+                    identity-based policy can grant to an IAM entity (user or role). When you set
+                    a permissions boundary for an entity, the entity can perform only the actions
+                    that are allowed by both its identity-based policies and its permissions
+                    boundary. In some cases, an implicit deny in a permissions boundary can limit
+                    the permissions granted by a resource-based policy. For more information, see
+                        <a href="./reference_policies_evaluation-logic_policy-eval-denyallow.html">How AWS enforcement code logic evaluates requests to allow or deny access</a>.</p>
+            </li><li class="listitem">
+                <p><b>Identity-based policies</b> –
+                    Identity-based policies are attached to an IAM identity (user, group of users,
+                    or role) and grant permissions to IAM entities (users and roles). If only
+                    identity-based policies apply to a request, then AWS checks all of those
+                    policies for at least one <code class="code">Allow</code>.</p>
+            </li><li class="listitem">
+                <p><b>Session policies</b> – Session policies
+                    are policies that you pass as parameters when you programmatically create a
+                    temporary session for a role or federated user session. To create a role session
+                    programmatically, use one of the <code class="code">AssumeRole*</code> API operations. When
+                    you do this and pass session policies, the resulting session's permissions are
+                    the intersection of the IAM entity's identity-based policy and the session
+                    policies. To create a federated user session, you use the IAM user access keys
+                    to programmatically call the <code class="code">GetFederationToken</code> API operation. For
+                    more information, see <a href="./access_policies.html#policies_session">Session policies</a>.</p>
+            </li></ul></div>
+        <p>Remember, an explicit deny in any of these policies overrides the allow.</p>
+        <div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p><b>AWS Organizations declarative policies</b> allow you to
+                centrally declare and enforce your desired configuration for a given AWS service
+                at scale across an organization. Since declarative policies are applied directly at
+                the service level, they don't directly impact policy evaluation requests and aren't
+                included with the request context. For more information, see <a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_declarative.html">Declarative policies</a> in the AWS Organizations User Guide.</p></div></div>
+     
+        <h2 id="reqcontext_example">Example policy evaluation using the PARC model</h2>
+        <p>To illustrate how the request context interacts with policy evaluation, let's consider
+            an example policy:</p>
+        <awsdocs-tabs><dl style="display: none">
+    <dt>JSON</dt><dd tab-id="json">
+            <div class="variablelist">
+     
+<dl>
+        <dt><b><span class="term"></span></b></dt>
+        <dd>
+            
+                
+                <pre class="programlisting" data-example-id="c9cd78745ea13e877c1e8a67e1a610954451c74b925b3267859d6671e7ed49f5"><div class="code-btn-container"><div class="btn-copy-code" title="Copy"><awsui-icon name="copy"></awsui-icon></div></div><!--DEBUG: cli (json)--><code class="json "><code class="userinput"><span>{</span>
+  "Version":"2012-10-17",
+  "Statement": [
+    <span>{</span>
+      "Effect": "Allow",
+      "Action": "s3:CreateBucket",
+      "Resource": "arn:aws:s3:::amzn-s3-demo-bucket1",
+      "Condition": <span>{</span>
+        "StringEquals": <span>{</span>
+          "aws:PrincipalTag/dept": "123"
+        }
+      }
+    }
+  ]
+}</code>
+</code></pre>
+            
+        </dd>
+    </dl></div>
+        </dd>
+</dl></awsdocs-tabs>
+        <p>In this example, the policy would allow the <code class="code">CreateBucket</code> action only when
+            the request context includes an <code class="code">aws:PrincipalTag/dept</code> value of "123" and the resource
+            matches the <code class="code">amzn-s3-demo-bucket1</code> bucket name. The following table shows how
+            AWS uses the request context to evaluate this policy and make authorization
+            decisions.</p>
+        <div class="table-container"><div class="table-contents"><table id="d0e1"><thead>
+                    <tr>
+                        <th>Policy</th>
+                        <th>Request context</th>
+                        <th>Evaluation result</th>
+                    </tr>
+                </thead>
+                    <tr>
+                        <td tabindex="-1"><pre class="programlisting"><div class="code-btn-container"></div><!--DEBUG: cli (json)--><code class="json ">"StringEquals": <span>{</span>
+    "aws:PrincipalTag/dept": "123"
+}</code></pre>
+                        </td>
+                        <td tabindex="-1">
+                            <pre class="programlisting"><div class="code-btn-container"></div><!--DEBUG: cli (json)--><code class="json ">Principal: AIDA123456789EXAMPLE
+Action: s3:CreateBucket
+Resource: arn:aws:s3:::amzn-s3-demo-bucket1
+Context:  
+    - aws:PrincipalTag/dept=123</code></pre>
+                        </td>
+                        <td tabindex="-1"><p><b>Match</b></p></td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1"><pre class="programlisting"><div class="code-btn-container"></div><!--DEBUG: cli (json)--><code class="json ">"StringEquals": <span>{</span>
+    "aws:PrincipalTag/dept": "123"
+}</code></pre>
+                        </td>
+                        <td tabindex="-1">
+                            <pre class="programlisting"><div class="code-btn-container"></div><!--DEBUG: cli (json)--><code class="json ">Principal: AIDA123456789EXAMPLE
+Action: s3:<code class="replaceable">DeleteBucket</code>
+Resource: arn:aws:s3:::amzn-s3-demo-bucket1
+Context:  
+    - aws:PrincipalTag/dept=123</code></pre>
+                        </td>
+                        <td tabindex="-1"><p><b>No match</b></p></td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1"><pre class="programlisting"><div class="code-btn-container"></div><!--DEBUG: cli (json)--><code class="json ">"StringEquals": <span>{</span>
+    "aws:PrincipalTag/dept": "123"
+}</code></pre>
+                        </td>
+                        <td tabindex="-1">
+                            <pre class="programlisting"><div class="code-btn-container"></div><!--DEBUG: cli (json)--><code class="json ">Principal: AIDA123456789EXAMPLE
+Action: s3:CreateBucket
+Resource: arn:aws:s3:::amzn-s3-demo-bucket1
+Context:  
+    - aws:PrincipalTag/dept=<code class="replaceable">321</code></code></pre>
+                        </td>
+                        <td tabindex="-1"><p><b>No match</b></p></td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1"><pre class="programlisting"><div class="code-btn-container"></div><!--DEBUG: cli (json)--><code class="json ">"StringEquals": <span>{</span>
+    "aws:PrincipalTag/dept": "123"
+}</code></pre>
+                        </td>
+                        <td tabindex="-1">
+                            <pre class="programlisting"><div class="code-btn-container"></div><!--DEBUG: cli (json)--><code class="json ">Principal: AIDA123456789EXAMPLE
+Action: s3:CreateBucket
+Resource: arn:aws:s3:::amzn-s3-demo-bucket1
+Context:</code></pre>
+                            <p>No <code class="code">aws:PrincipalTag</code> in the request.</p>
+                        </td>
+                        <td tabindex="-1"><p><b>No match</b></p></td>
+                    </tr>
+                </table></div></div>
+
+    <awsdocs-copyright class="copyright-print"></awsdocs-copyright><awsdocs-thumb-feedback right-edge="{{$ctrl.thumbFeedbackRightEdge}}"></awsdocs-thumb-feedback></div><noscript><div><div><div><div id="js_error_message"><p><img src="https://d1ge0kk1l5kms0.cloudfront.net/images/G/01/webservices/console/warning.png" alt="Warning" /> <strong>Javascript is disabled or is unavailable in your browser.</strong></p><p>To use the Amazon Web Services Documentation, Javascript must be enabled. Please refer to your browser's Help pages for instructions.</p></div></div></div></div></noscript><div id="main-col-footer" class="awsui-util-font-size-0"><div id="doc-conventions"><a target="_top" href="/general/latest/gr/docconventions.html">Document Conventions</a></div><div class="prev-next"><div id="previous" class="prev-link" accesskey="p" href="./reference_policies_evaluation-logic.html">Policy evaluation logic</div><div id="next" class="next-link" accesskey="n" href="./reference_policies_evaluation-logic_policy-eval-denyallow.html">AWS enforcement code logic</div></div></div><awsdocs-page-utilities></awsdocs-page-utilities></div><div id="quick-feedback-yes" style="display: none;"><div class="title">Did this page help you? - Yes</div><div class="content"><p>Thanks for letting us know we're doing a good job!</p><p>If you've got a moment, please tell us what we did right so we can do more of it.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=IAM&amp;topic_url=https://docs.aws.amazon.com/en_us/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-reqcontext.html"></awsui-button></p></div></div><div id="quick-feedback-no" style="display: none;"><div class="title">Did this page help you? - No</div><div class="content"><p>Thanks for letting us know this page needs work. We're sorry we let you down.</p><p>If you've got a moment, please tell us how we can make the documentation better.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=IAM&amp;topic_url=https://docs.aws.amazon.com/en_us/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-reqcontext.html"></awsui-button></p></div></div></div></body></div></awsdocs-view><div class="page-loading-indicator" id="page-loading-indicator"><awsui-spinner size="large"></awsui-spinner></div></div><div id="tools-panel" dom-region="tools"><awsdocs-tools-panel id="awsdocs-tools-panel"></awsdocs-tools-panel></div></awsui-app-layout><awsdocs-cookie-banner class="doc-cookie-banner"></awsdocs-cookie-banner></div></body></html>

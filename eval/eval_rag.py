@@ -16,8 +16,9 @@ from src.config import ROOT, load_settings
 
 def es_acierto(esperado_doc: str, esperada_ubic: str, recuperados: list[dict]) -> int | None:
     """Devuelve la posición (1..k) del primer acierto, o None."""
+    aceptados = {d.strip() for d in esperado_doc.split("|") if d.strip()}   # varios documentos válidos: a|b
     for pos, r in enumerate(recuperados, start=1):
-        if r["doc_id"] != esperado_doc:
+        if r["doc_id"] not in aceptados:
             continue
         if esperada_ubic and esperada_ubic.lower() not in r["ubicacion"].lower():
             continue
