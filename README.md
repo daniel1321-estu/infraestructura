@@ -285,6 +285,8 @@ Cálculo sin datos (T14: sin porcentajes la regla de cálculo no se activa y res
 
 ## 11. Cómo ejecutarlo
 
+> **Para el revisor:** la guía de despliegue paso a paso (clonar, modelos, Docker Compose) y el mapa de dónde está cada parte está en [`REVISION.md`](REVISION.md).
+
 ### Local (Windows PowerShell)
 
 ```powershell
@@ -310,8 +312,7 @@ docker compose run --rm agent python -m scripts.comparar_modelos \
   --ajustado http://llm:8080/v1 --base http://llm_base:8080/v1 --salida docs/vps_comparacion
 ```
 
-Los modelos `.gguf` no se suben al repositorio (`models/` está en `.gitignore`): `models/modelo-ajustado.gguf` y
-`models/modelo-base.gguf`.
+Los modelos `.gguf` no se suben al repositorio (`models/` está en `.gitignore`). Se descargan con `bash deploy/descargar_modelos.sh` (ajustado desde el Release `v1.0` del repositorio y base desde Hugging Face) y quedan en `models/modelo-ajustado.gguf` y `models/modelo-base.gguf`.
 
 ## 12. Estructura del repositorio
 
