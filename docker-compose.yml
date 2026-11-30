@@ -3,27 +3,52 @@ services:
     image: chromadb/chroma:1.0.21
     restart: unless-stopped
     volumes:
-      - ./data/chroma:/chroma/chroma
+      - chroma_data:/data
     expose:
       - "8000"
 
-  llm:
-    # Servidor llama.cpp con el GGUF ajustado (se activa en la fase de despliegue).
+  llm:                       # modelo AJUSTADO servido con llama.cpp (API compatible con OpenAI)
     image: ghcr.io/ggml-org/llama.cpp:server
     restart: unless-stopped
-    command: ["-m", "/models/modelo-ajustado.gguf", "--host", "0.0.0.0", "--port", "8080", "-c", "4096"]
+    command: ["-m", "/models/modelo-ajustado.gguf", "--host", "0.0.0.0", "--port", "8080",
+              "-c", "4096", "-t", "4", "--jinja"]
     volumes:
       - ./models:/models:ro
     expose:
       - "8080"
-    profiles: ["llm"]   # arranca con: docker compose --profile llm up -d
+
+  llm_base:                  # modelo BASE, solo para la comparación (docker compose --profile comparacion up -d)
+    image: ghcr.io/ggml-org/llama.cpp:server
+    restart: unless-stopped
+    command: ["-m", "/models/modelo-base.gguf", "--host", "0.0.0.0", "--port", "8080",
+              "-c", "4096", "-t", "4", "--jinja"]
+    volumes:
+      - ./models:/models:ro
+    expose:
+      - "8080"
+    profiles: ["comparacion"]
 
   agent:
     build: .
     restart: unless-stopped
     env_file: .env
+    environment:             # estos valores pisan los del .env dentro de Docker
+      CHROMA_HOST: chroma
+      CHROMA_PORT: "8000"
+      REDACTOR_BACKEND: llm
+      LLM_BASE_URL: http://llm:8080/v1
+      LLM_MODEL: modelo-ajustado
+      LLM_API_KEY: none
     depends_on:
       - chroma
+      - llm
     volumes:
       - ./traces:/app/traces
       - ./corpus:/app/corpus
+      - ./docs:/app/docs
+      - ./data:/app/data
+      - hf_cache:/root/.cache/huggingface
+
+volumes:
+  chroma_data:
+  hf_cache:

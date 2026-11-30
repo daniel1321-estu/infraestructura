@@ -1,0 +1,28 @@
+flowchart TD
+    U([Usuario en Telegram]) --> B[Bot Telegram<br/>python-telegram-bot, long polling]
+    B --> D{{Lógica de decisión<br/>decidir.py}}
+    D --> R[1 Reglas explícitas<br/>reglas.py]
+    R -->|regla indecisa o hay cálculo| A[2 Analizador por API<br/>gpt-oss-20b en Groq<br/>tipo, consulta en inglés, parámetros]
+    R -->|saludo o fuera de tema| DIR[Respuesta fija]
+    A --> T{Tipo final<br/>regla gana, luego LLM,<br/>si no rag}
+    R --> T
+    T -->|tool| TOOL
+    T -->|rag_tool| TOOL
+    T -->|rag| RET
+    T -->|rag_tool| RET
+    TOOL[Herramienta propia<br/>calculadora de SLA<br/>serie, paralelo, downtime, inversa]
+    RET[Recuperación RAG<br/>multilingual-e5-base<br/>k=4, distancia máx 0.60]
+    CH[(Chroma<br/>218 fragmentos)] -.búsqueda por similitud.- RET
+    RET --> P[Prompt del sistema + fragmentos<br/>+ resultado de la herramienta]
+    TOOL --> P
+    P --> M[[Redactor: Qwen2.5-1.5B + LoRA<br/>GGUF Q4_K_M en llama.cpp]]
+    M --> V[Respuesta con citas<br/>Título, ubicación]
+    DIR --> OUT
+    V --> OUT([Respuesta a Telegram])
+    D -.-> TR[(Trazas JSONL<br/>decisión, latencia, citas)]
+    classDef api fill:#fde9c9,stroke:#b9722b,color:#3a2410
+    classDef own fill:#d8ecf9,stroke:#2b6f9e,color:#0e2a3b
+    classDef store fill:#e3f1df,stroke:#4a8a3c,color:#16300f
+    class A api
+    class R,T,TOOL,P,M own
+    class CH,TR store

@@ -1,0 +1,21 @@
+id,modelo,tipo,formato,estructura,herramienta,citas,validador_ok,problemas,latencia_ms,error,palabras
+c01,base,rag,1,1,,0,0,"cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [1] | cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [2] | cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [3] | cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [4]",55209,,166
+c01,ajustado,rag,1,1,,0,0,"cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [Azure Well-Architected - Reliability metrics (composite SLAs)]",51178,,108
+c02,base,rag,0,0,,0,0,"demasiado larga | falta 'Puntos clave:' | cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [1] | cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [2]",8212,,359
+c02,ajustado,rag,1,1,,1,1,,4469,,84
+c03,base,rag,0,0,,0,0,"falta 'Puntos clave:' | cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [What is Azure role-based access control (Azure RBAC)]",4486,,112
+c03,ajustado,rag,1,1,,1,1,,5120,,126
+c04,base,rag,1,0,,0,0,"demasiado larga | cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [1] | cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [2] | cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [3] | cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [4]",7831,,384
+c04,ajustado,rag,1,1,,1,1,,4505,,111
+c05,base,tool,0,0,1,1,0,falta 'Puntos clave:' | citas repetidas,4175,,64
+c05,ajustado,tool,1,1,1,1,1,,4328,,61
+c06,base,tool,1,1,1,1,0,citas repetidas,4178,,84
+c06,ajustado,tool,1,1,1,1,1,,3929,,55
+c07,base,tool,1,1,1,0,0,"cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [Página: 123] | cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [Página: 456]",5283,,128
+c07,ajustado,tool,1,1,1,1,1,,3929,,47
+c08,base,rag_tool,1,1,0,0,0,"falta citar la herramienta | cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [1] | cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [2] | cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [3] | cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [4]",5699,,138
+c08,ajustado,rag_tool,1,1,1,1,1,,5429,,119
+c09,base,rag_tool,0,0,0,0,0,falta 'Fuentes:',5488,,154
+c09,ajustado,rag_tool,1,1,0,0,0,"falta citar la herramienta | cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [AWS Well-Architected Reliability Pillar - Availability] | cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [Azure Well-Architected - Reliability metrics (composite SLAs)]",4528,,69
+c10,base,rag,1,0,,0,0,"cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [página 1] | REVISAR: términos que no aparecen en los fragmentos ni en la pregunta: ['AES', 'GCM']",5032,,76
+c10,ajustado,rag,1,0,,0,1,,4464,,47

@@ -6,6 +6,7 @@ entonces se pregunta al modelo por API.
 Orden de las reglas (el primero que se cumple gana):
   R1  saludo/agradecimiento (el mensaje ENTERO es un saludo)      -> direct
   R2  pide cálculo (hay números y señales de cálculo de SLA)      -> tool
+      (salvo que sea una pregunta definicional: "¿Qué es un SLA de 99.9%?" va a rag)
       R2b ... y además pide explicar/justificar                    -> rag_tool
   R3  menciona un tema de la materia, sin pedir cálculo           -> rag
   R4  nada de lo anterior                                          -> None (decide el modelo)
@@ -57,6 +58,18 @@ _EXPLICA = re.compile(r"\b(explica|explicame|explicar|por que|porque|que signifi
                       r"que implica|que quiere decir)\b")
 
 
+# Pregunta DEFINICIONAL ("¿Qué es un SLA de 99.9%?"): lleva un porcentaje pero no pide calcular nada.
+_DEFINICIONAL = re.compile(r"^(que es|que son|define|definicion de|en que consiste)\b")
+_CALCULO_EXPLICITO = re.compile(
+    r"\b(calcula|calcular|calcule|cuanto|cuantos|cuanta|resultado|serie|paralelo|downtime|redundante|"
+    r"minutos|horas|segundos|dias)\b")
+
+
+def es_definicional(t: str) -> bool:
+    """t ya normalizado. Corrección de la decisión errónea documentada en docs/trazas (caso T11)."""
+    return bool(_DEFINICIONAL.match(t)) and not _CALCULO_EXPLICITO.search(t)
+
+
 def pide_calculo(t: str) -> bool:
     """t ya normalizado."""
     if _PCT.search(t) and (_VERBO_CALCULO.search(t) or _PALABRA_CALCULO.search(t)):
@@ -72,7 +85,7 @@ def clasificar_por_reglas(pregunta: str) -> Decision | None:
     t = normalizar(pregunta)
     if SALUDO.match(t):                                              # R1
         return Decision("direct", "R1_saludo", subtipo="saludo")
-    if pide_calculo(t):                                              # R2
+    if pide_calculo(t) and not es_definicional(t):                   # R2
         if _EXPLICA.search(t):                                       # R2b
             return Decision("rag_tool", "R2b_calculo_y_explicacion")
         return Decision("tool", "R2_calculo")

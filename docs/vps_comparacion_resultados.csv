@@ -1,0 +1,21 @@
+id,modelo,tipo,formato,estructura,herramienta,citas,validador_ok,problemas,latencia_ms,error,palabras
+c01,base,rag,1,0,,0,0,"demasiado larga | cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [1]",44582,,377
+c01,ajustado,rag,0,0,,0,0,falta 'Fuentes:',26747,,168
+c02,base,rag,1,1,,0,0,"cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [1] | cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [2] | cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [3] | cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [4]",29430,,233
+c02,ajustado,rag,1,1,,1,1,,17597,,79
+c03,base,rag,1,1,,0,0,"cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [1] | cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [2] | cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [3] | cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [4]",22854,,167
+c03,ajustado,rag,1,1,,1,1,,19792,,125
+c04,base,rag,0,0,,0,0,"demasiado larga | falta 'Puntos clave:' | cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [1] | cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [2] | cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [3] | cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [4]",33092,,389
+c04,ajustado,rag,1,1,,1,1,,13548,,92
+c05,base,tool,0,0,1,1,0,falta 'Puntos clave:' | citas repetidas,12177,,60
+c05,ajustado,tool,1,1,1,1,1,,11811,,60
+c06,base,tool,1,1,1,1,0,citas repetidas,17771,,152
+c06,ajustado,tool,1,1,1,1,1,,10358,,71
+c07,base,tool,1,1,1,1,0,citas repetidas,10473,,75
+c07,ajustado,tool,1,1,1,1,1,,9460,,47
+c08,base,rag_tool,1,1,0,0,0,"falta citar la herramienta | cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [1] | cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [2] | cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [3] | cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [4]",31971,,174
+c08,ajustado,rag_tool,1,1,1,1,1,,28282,,112
+c09,base,rag_tool,0,0,0,0,0,"falta 'Puntos clave:' | falta citar la herramienta | cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [1] | cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [2] | cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [3] | cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [4]",25949,,136
+c09,ajustado,rag_tool,1,1,0,0,0,"falta citar la herramienta | cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [AWS Well-Architected Reliability Pillar - Availability] | cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [Azure Well-Architected - Reliability metrics (composite SLAs)]",19327,,54
+c10,base,rag,1,0,,0,0,"cita con formato incorrecto o inexistente (debe ser [Título, ubicación] exacto): [AWS KMS User Guide] | REVISAR: términos que no aparecen en los fragmentos ni en la pregunta: ['AES', 'GCM']",12397,,42
+c10,ajustado,rag,1,0,,0,1,,9895,,44

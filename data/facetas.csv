@@ -2,7 +2,7 @@ tema,faceta,particion,nota
 responsabilidad_compartida,definicion_del_modelo,entrenamiento,
 responsabilidad_compartida,reparto_iaas_paas_saas_nist,entrenamiento,Usar NIST 800-145 y AWS; NO usar el ejemplo de Azure IaaS vs PaaS (comparacion)
 responsabilidad_compartida,siempre_del_cliente_datos_e_identidades,entrenamiento,
-responsabilidad_compartida,seguridad_DE_la_nube_vs_EN_la_nube_aws,entrenamiento,
+responsabilidad_compartida,seguridad_de_vs_en_la_nube_aws,entrenamiento,
 responsabilidad_compartida,shared_fate_google,evaluacion,RESERVADA
 responsabilidad_compartida,comparar_iaas_paas_azure,comparacion,RESERVADA
 sla_disponibilidad,definicion_disponibilidad_y_nueves_tabla,entrenamiento,Evitar la tabla anual 99.99 -> 52 min como pregunta literal (evaluacion)
@@ -27,3 +27,6 @@ iam_menor_privilegio,permissions_boundaries_y_scp,evaluacion,RESERVADA
 iam_menor_privilegio,limitar_roles_privilegiados_y_pim,evaluacion,RESERVADA
 iam_menor_privilegio,politicas_deny_y_pab_google,evaluacion,RESERVADA
 iam_menor_privilegio,roles_a_grupos_y_comodin_azure,comparacion,RESERVADA
+sla_disponibilidad,calculo_y_concepto,entrenamiento,rag_tool: cifras distintas a comparacion; conceptos SLO/SLI/SLA/nueves/RTO (NO error budget)
+sla_disponibilidad,calculo_con_datos_invalidos,entrenamiento,rag_tool con error de validacion de la herramienta
+general,sin_informacion,entrenamiento,preguntas fuera del corpus -> 'No encontre informacion suficiente'

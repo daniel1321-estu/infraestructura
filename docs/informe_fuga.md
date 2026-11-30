@@ -1,0 +1,925 @@
+# Informe de verificación de fuga de datos
+
+- Preguntas de entrenamiento: 124
+- Preguntas de evaluación/comparación: 28
+- Filtros: exacta, Jaccard ≥ 0.6, coseno de embeddings ≥ 0.88
+- Posibles fugas encontradas: 306
+
+- [eval_rag.csv] (significado similar, 0.883)
+  - evaluación: ¿Qué ofrece Google a sus clientes dentro del enfoque de shared fate además de la infraestructura?
+  - entrenamiento: ¿Qué le recomienda AWS al cliente para planificar su estrategia de seguridad y cumplimiento?
+- [eval_rag.csv] (significado similar, 0.894)
+  - evaluación: ¿Para qué sirve entender el modelo de responsabilidad compartida según Google Cloud?
+  - entrenamiento: ¿Qué factores influyen en las responsabilidades de un cliente de AWS?
+- [eval_rag.csv] (significado similar, 0.883)
+  - evaluación: ¿Qué es una dependencia dura y cómo se calcula la disponibilidad de un sistema que depende de otros?
+  - entrenamiento: ¿Qué es la disponibilidad de un servicio?
+- [eval_rag.csv] (significado similar, 0.88)
+  - evaluación: ¿Qué es una dependencia dura y cómo se calcula la disponibilidad de un sistema que depende de otros?
+  - entrenamiento: ¿Cómo se mide la disponibilidad contando solicitudes exitosas y fallidas?
+- [eval_rag.csv] (significado similar, 0.881)
+  - evaluación: ¿Qué es una dependencia dura y cómo se calcula la disponibilidad de un sistema que depende de otros?
+  - entrenamiento: ¿Sobre qué periodos suele calcularse el porcentaje de disponibilidad?
+- [eval_rag.csv] (significado similar, 0.882)
+  - evaluación: ¿En qué se diferencia una dependencia blanda de una dependencia dura?
+  - entrenamiento: ¿Por qué evitar asignar roles amplios en alcances amplios?
+- [eval_rag.csv] (significado similar, 0.886)
+  - evaluación: ¿Cómo se calcula la disponibilidad efectiva de componentes redundantes e independientes?
+  - entrenamiento: ¿Qué es la disponibilidad de un servicio?
+- [eval_rag.csv] (significado similar, 0.901)
+  - evaluación: ¿Cómo se calcula la disponibilidad efectiva de componentes redundantes e independientes?
+  - entrenamiento: ¿Cómo se mide la disponibilidad contando solicitudes exitosas y fallidas?
+- [eval_rag.csv] (significado similar, 0.916)
+  - evaluación: ¿Cómo se calcula la disponibilidad efectiva de componentes redundantes e independientes?
+  - entrenamiento: ¿Sobre qué periodos suele calcularse el porcentaje de disponibilidad?
+- [eval_rag.csv] (significado similar, 0.881)
+  - evaluación: ¿Cómo se calcula la disponibilidad efectiva de componentes redundantes e independientes?
+  - entrenamiento: ¿Quién debe participar en la definición de los objetivos de disponibilidad?
+- [eval_rag.csv] (significado similar, 0.882)
+  - evaluación: ¿Cómo se calcula la disponibilidad efectiva de componentes redundantes e independientes?
+  - entrenamiento: ¿Qué disponibilidad alcanza un clúster activo-activo cuyos nodos tienen 99.97% y 99.5%?
+- [eval_rag.csv] (significado similar, 0.881)
+  - evaluación: ¿Cómo se calcula la disponibilidad efectiva de componentes redundantes e independientes?
+  - entrenamiento: ¿Qué disponibilidad alcanza un clúster activo-activo cuyos nodos tienen 99.99% y 99.97%?
+- [eval_rag.csv] (significado similar, 0.884)
+  - evaluación: ¿Cómo se calcula la disponibilidad efectiva de componentes redundantes e independientes?
+  - entrenamiento: Calcula la disponibilidad en serie de 99.9% y 'alta' y explica qué es la disponibilidad.
+- [eval_rag.csv] (significado similar, 0.882)
+  - evaluación: Según la tabla de diseño de disponibilidad, ¿cuánta indisponibilidad anual máxima corresponde a 99.99%?
+  - entrenamiento: ¿Cómo se mide la disponibilidad contando solicitudes exitosas y fallidas?
+- [eval_rag.csv] (significado similar, 0.913)
+  - evaluación: Según la tabla de diseño de disponibilidad, ¿cuánta indisponibilidad anual máxima corresponde a 99.99%?
+  - entrenamiento: ¿Sobre qué periodos suele calcularse el porcentaje de disponibilidad?
+- [eval_rag.csv] (significado similar, 0.887)
+  - evaluación: Según la tabla de diseño de disponibilidad, ¿cuánta indisponibilidad anual máxima corresponde a 99.99%?
+  - entrenamiento: Si todos estos servicios deben estar arriba para que mi sistema opere: API (99.7%), cola de mensajes (99.97%), ¿qué disponibilidad resulta?
+- [eval_rag.csv] (significado similar, 0.884)
+  - evaluación: Según la tabla de diseño de disponibilidad, ¿cuánta indisponibilidad anual máxima corresponde a 99.99%?
+  - entrenamiento: Si todos estos servicios deben estar arriba para que mi sistema opere: almacenamiento de objetos (99.99%), cola de mensajes (99.97%), servidor web (99.95%), ¿qué disponibilidad resulta?
+- [eval_rag.csv] (significado similar, 0.884)
+  - evaluación: Según la tabla de diseño de disponibilidad, ¿cuánta indisponibilidad anual máxima corresponde a 99.99%?
+  - entrenamiento: Mi aplicación necesita que funcionen a la vez almacenamiento de objetos (99%), servidor web (99.6%). ¿Qué disponibilidad total puedo esperar?
+- [eval_rag.csv] (significado similar, 0.885)
+  - evaluación: Según la tabla de diseño de disponibilidad, ¿cuánta indisponibilidad anual máxima corresponde a 99.99%?
+  - entrenamiento: Si todos estos servicios deben estar arriba para que mi sistema opere: almacenamiento de objetos (99.97%), pasarela de pagos (99.6%), servidor web (99.8%), ¿qué disponibilidad resulta?
+- [eval_rag.csv] (significado similar, 0.892)
+  - evaluación: Según la tabla de diseño de disponibilidad, ¿cuánta indisponibilidad anual máxima corresponde a 99.99%?
+  - entrenamiento: Si todos estos servicios deben estar arriba para que mi sistema opere: pasarela de pagos (99.2%), API (98.5%), ¿qué disponibilidad resulta?
+- [eval_rag.csv] (significado similar, 0.887)
+  - evaluación: Según la tabla de diseño de disponibilidad, ¿cuánta indisponibilidad anual máxima corresponde a 99.99%?
+  - entrenamiento: Si todos estos servicios deben estar arriba para que mi sistema opere: pasarela de pagos (99.97%), almacenamiento de objetos (99.8%), balanceador (99.6%), ¿qué disponibilidad resulta?
+- [eval_rag.csv] (significado similar, 0.888)
+  - evaluación: Según la tabla de diseño de disponibilidad, ¿cuánta indisponibilidad anual máxima corresponde a 99.99%?
+  - entrenamiento: Si todos estos servicios deben estar arriba para que mi sistema opere: almacenamiento de objetos (99.7%), DNS administrado (99.5%), pasarela de pagos (99.6%), ¿qué disponibilidad resulta?
+- [eval_rag.csv] (significado similar, 0.907)
+  - evaluación: Según la tabla de diseño de disponibilidad, ¿cuánta indisponibilidad anual máxima corresponde a 99.99%?
+  - entrenamiento: ¿Qué disponibilidad alcanza un clúster activo-activo cuyos nodos tienen 98.5%, 99% y 99.999%?
+- [eval_rag.csv] (significado similar, 0.905)
+  - evaluación: Según la tabla de diseño de disponibilidad, ¿cuánta indisponibilidad anual máxima corresponde a 99.99%?
+  - entrenamiento: ¿Qué disponibilidad alcanza un clúster activo-activo cuyos nodos tienen 99.97% y 99.5%?
+- [eval_rag.csv] (significado similar, 0.906)
+  - evaluación: Según la tabla de diseño de disponibilidad, ¿cuánta indisponibilidad anual máxima corresponde a 99.99%?
+  - entrenamiento: ¿Qué disponibilidad alcanza un clúster activo-activo cuyos nodos tienen 99.99% y 99.97%?
+- [eval_rag.csv] (significado similar, 0.899)
+  - evaluación: Según la tabla de diseño de disponibilidad, ¿cuánta indisponibilidad anual máxima corresponde a 99.99%?
+  - entrenamiento: Si contrato 99.95% de uptime, ¿cuánto tiempo de inactividad tolero por mes?
+- [eval_rag.csv] (significado similar, 0.893)
+  - evaluación: Según la tabla de diseño de disponibilidad, ¿cuánta indisponibilidad anual máxima corresponde a 99.99%?
+  - entrenamiento: Si contrato 98% de uptime, ¿cuánto tiempo de inactividad tolero por día?
+- [eval_rag.csv] (significado similar, 0.888)
+  - evaluación: Según la tabla de diseño de disponibilidad, ¿cuánta indisponibilidad anual máxima corresponde a 99.99%?
+  - entrenamiento: Si contrato 98% de uptime, ¿cuánto tiempo de inactividad tolero por semana?
+- [eval_rag.csv] (significado similar, 0.903)
+  - evaluación: Según la tabla de diseño de disponibilidad, ¿cuánta indisponibilidad anual máxima corresponde a 99.99%?
+  - entrenamiento: Registré 150 minutos de indisponibilidad durante un día. ¿A qué porcentaje de disponibilidad corresponde?
+- [eval_rag.csv] (significado similar, 0.908)
+  - evaluación: Según la tabla de diseño de disponibilidad, ¿cuánta indisponibilidad anual máxima corresponde a 99.99%?
+  - entrenamiento: Si mi servicio promete 99.999% de uptime, ¿cuánta inactividad acepta por año? Y de paso explícame qué es la disponibilidad de un servicio.
+- [eval_rag.csv] (significado similar, 0.894)
+  - evaluación: Según la tabla de diseño de disponibilidad, ¿cuánta indisponibilidad anual máxima corresponde a 99.99%?
+  - entrenamiento: Si mi servicio promete 99.5% de uptime, ¿cuánta inactividad acepta por año? Y de paso explícame qué es un SLO.
+- [eval_rag.csv] (significado similar, 0.898)
+  - evaluación: Según la tabla de diseño de disponibilidad, ¿cuánta indisponibilidad anual máxima corresponde a 99.99%?
+  - entrenamiento: Si mi servicio promete 99.8% de uptime, ¿cuánta inactividad acepta por semana? Y de paso explícame qué es la disponibilidad de un servicio.
+- [eval_rag.csv] (significado similar, 0.911)
+  - evaluación: Según la tabla de diseño de disponibilidad, ¿cuánta indisponibilidad anual máxima corresponde a 99.99%?
+  - entrenamiento: Si mi servicio promete 99.99% de uptime, ¿cuánta inactividad acepta por año? Y de paso explícame qué significan los «nueves» de disponibilidad.
+- [eval_rag.csv] (significado similar, 0.888)
+  - evaluación: Según la tabla de diseño de disponibilidad, ¿cuánta indisponibilidad anual máxima corresponde a 99.99%?
+  - entrenamiento: Si mi servicio promete 98% de uptime, ¿cuánta inactividad acepta por mes? Y de paso explícame qué consecuencias tiene incumplir un SLA.
+- [eval_rag.csv] (significado similar, 0.903)
+  - evaluación: Según la tabla de diseño de disponibilidad, ¿cuánta indisponibilidad anual máxima corresponde a 99.99%?
+  - entrenamiento: Si mi servicio promete 99.8% de uptime, ¿cuánta inactividad acepta por mes? Y de paso explícame qué es la disponibilidad de un servicio.
+- [eval_rag.csv] (significado similar, 0.888)
+  - evaluación: Según la tabla de diseño de disponibilidad, ¿cuánta indisponibilidad anual máxima corresponde a 99.99%?
+  - entrenamiento: Si mi servicio promete 99% de uptime, ¿cuánta inactividad acepta por día? Y de paso explícame qué es un SLI.
+- [eval_rag.csv] (significado similar, 0.902)
+  - evaluación: Según la tabla de diseño de disponibilidad, ¿cuánta indisponibilidad anual máxima corresponde a 99.99%?
+  - entrenamiento: Si mi servicio promete 99.99% de uptime, ¿cuánta inactividad acepta por día? Y de paso explícame qué significan los «nueves» de disponibilidad.
+- [eval_rag.csv] (significado similar, 0.908)
+  - evaluación: Según la tabla de diseño de disponibilidad, ¿cuánta indisponibilidad anual máxima corresponde a 99.99%?
+  - entrenamiento: ¿Qué disponibilidad da un nodo de 100.5% en paralelo con otro de 99%? Explica también qué es la disponibilidad.
+- [eval_rag.csv] (significado similar, 0.896)
+  - evaluación: Según la tabla de diseño de disponibilidad, ¿cuánta indisponibilidad anual máxima corresponde a 99.99%?
+  - entrenamiento: Calcula la disponibilidad en serie de 99.9% y 'alta' y explica qué es la disponibilidad.
+- [eval_rag.csv] (significado similar, 0.886)
+  - evaluación: ¿Cómo se puede estimar la disponibilidad de un componente cuando el fabricante no la publica?
+  - entrenamiento: ¿Qué es la disponibilidad de un servicio?
+- [eval_rag.csv] (significado similar, 0.883)
+  - evaluación: ¿Cómo se puede estimar la disponibilidad de un componente cuando el fabricante no la publica?
+  - entrenamiento: ¿Sobre qué periodos suele calcularse el porcentaje de disponibilidad?
+- [eval_rag.csv] (significado similar, 0.891)
+  - evaluación: En AWS, ¿qué permisos resultan al combinar una política basada en identidad con una basada en recursos en la misma cuenta?
+  - entrenamiento: ¿Qué factores influyen en las responsabilidades de un cliente de AWS?
+- [eval_rag.csv] (significado similar, 0.885)
+  - evaluación: En AWS, ¿qué permisos resultan al combinar una política basada en identidad con una basada en recursos en la misma cuenta?
+  - entrenamiento: ¿Qué componentes opera y controla AWS según el modelo?
+- [eval_rag.csv] (significado similar, 0.883)
+  - evaluación: En AWS, ¿qué permisos resultan al combinar una política basada en identidad con una basada en recursos en la misma cuenta?
+  - entrenamiento: ¿Quién configura el firewall de grupos de seguridad en AWS?
+- [eval_rag.csv] (significado similar, 0.889)
+  - evaluación: En AWS, ¿qué permisos resultan al combinar una política basada en identidad con una basada en recursos en la misma cuenta?
+  - entrenamiento: ¿Quién protege la seguridad física de las instalaciones del centro de datos en AWS?
+- [eval_rag.csv] (significado similar, 0.89)
+  - evaluación: En AWS, ¿qué permisos resultan al combinar una política basada en identidad con una basada en recursos en la misma cuenta?
+  - entrenamiento: ¿Qué le recomienda AWS al cliente para planificar su estrategia de seguridad y cumplimiento?
+- [eval_rag.csv] (significado similar, 0.901)
+  - evaluación: En AWS, ¿qué permisos resultan al combinar una política basada en identidad con una basada en recursos en la misma cuenta?
+  - entrenamiento: ¿Cómo se aplican permisos de mínimo privilegio con políticas de IAM en AWS?
+- [eval_rag.csv] (significado similar, 0.903)
+  - evaluación: En AWS, ¿qué permisos resultan al combinar una política basada en identidad con una basada en recursos en la misma cuenta?
+  - entrenamiento: ¿Por qué se recomienda empezar con las políticas administradas de AWS y luego restringir?
+- [eval_rag.csv] (significado similar, 0.894)
+  - evaluación: En AWS, ¿qué permisos resultan al combinar una política basada en identidad con una basada en recursos en la misma cuenta?
+  - entrenamiento: ¿Por qué se recomiendan credenciales temporales frente a llaves de larga duración en AWS?
+- [eval_rag.csv] (significado similar, 0.888)
+  - evaluación: En AWS, ¿qué permisos resultan al combinar una política basada en identidad con una basada en recursos en la misma cuenta?
+  - entrenamiento: ¿Qué deben usar las cargas de trabajo para acceder a AWS?
+- [eval_rag.csv] (significado similar, 0.882)
+  - evaluación: En AWS, ¿qué permisos resultan al combinar una política basada en identidad con una basada en recursos en la misma cuenta?
+  - entrenamiento: ¿Cómo se establecen barreras de permisos en varias cuentas?
+- [eval_rag.csv] (significado similar, 0.902)
+  - evaluación: ¿Cuáles son los pasos que sigue AWS para decidir si permite o deniega una solicitud?
+  - entrenamiento: ¿Qué factores influyen en las responsabilidades de un cliente de AWS?
+- [eval_rag.csv] (significado similar, 0.907)
+  - evaluación: ¿Cuáles son los pasos que sigue AWS para decidir si permite o deniega una solicitud?
+  - entrenamiento: ¿Qué componentes opera y controla AWS según el modelo?
+- [eval_rag.csv] (significado similar, 0.886)
+  - evaluación: ¿Cuáles son los pasos que sigue AWS para decidir si permite o deniega una solicitud?
+  - entrenamiento: ¿Quién debe aplicar parches al sistema operativo invitado en AWS?
+- [eval_rag.csv] (significado similar, 0.882)
+  - evaluación: ¿Cuáles son los pasos que sigue AWS para decidir si permite o deniega una solicitud?
+  - entrenamiento: ¿Quién configura el firewall de grupos de seguridad en AWS?
+- [eval_rag.csv] (significado similar, 0.886)
+  - evaluación: ¿Cuáles son los pasos que sigue AWS para decidir si permite o deniega una solicitud?
+  - entrenamiento: ¿Quién protege la seguridad física de las instalaciones del centro de datos en AWS?
+- [eval_rag.csv] (significado similar, 0.908)
+  - evaluación: ¿Cuáles son los pasos que sigue AWS para decidir si permite o deniega una solicitud?
+  - entrenamiento: ¿Qué le recomienda AWS al cliente para planificar su estrategia de seguridad y cumplimiento?
+- [eval_rag.csv] (significado similar, 0.883)
+  - evaluación: ¿Cuáles son los pasos que sigue AWS para decidir si permite o deniega una solicitud?
+  - entrenamiento: ¿Cómo se aplican permisos de mínimo privilegio con políticas de IAM en AWS?
+- [eval_rag.csv] (significado similar, 0.905)
+  - evaluación: ¿Cuáles son los pasos que sigue AWS para decidir si permite o deniega una solicitud?
+  - entrenamiento: ¿Por qué se recomienda empezar con las políticas administradas de AWS y luego restringir?
+- [eval_rag.csv] (significado similar, 0.898)
+  - evaluación: ¿Cuáles son los pasos que sigue AWS para decidir si permite o deniega una solicitud?
+  - entrenamiento: ¿Qué deben usar las cargas de trabajo para acceder a AWS?
+- [eval_rag.csv] (significado similar, 0.894)
+  - evaluación: ¿Cómo afecta un permissions boundary a los permisos efectivos de un usuario de IAM?
+  - entrenamiento: ¿Qué factores influyen en las responsabilidades de un cliente de AWS?
+- [eval_rag.csv] (significado similar, 0.88)
+  - evaluación: ¿Cómo afecta un permissions boundary a los permisos efectivos de un usuario de IAM?
+  - entrenamiento: ¿Quién configura el firewall de grupos de seguridad en AWS?
+- [eval_rag.csv] (significado similar, 0.898)
+  - evaluación: ¿Cómo afecta un permissions boundary a los permisos efectivos de un usuario de IAM?
+  - entrenamiento: ¿Qué es un permiso en un sistema de control de acceso?
+- [eval_rag.csv] (significado similar, 0.915)
+  - evaluación: ¿Cómo afecta un permissions boundary a los permisos efectivos de un usuario de IAM?
+  - entrenamiento: ¿Cómo se aplican permisos de mínimo privilegio con políticas de IAM en AWS?
+- [eval_rag.csv] (significado similar, 0.896)
+  - evaluación: ¿Cómo afecta un permissions boundary a los permisos efectivos de un usuario de IAM?
+  - entrenamiento: ¿Cómo ayuda IAM Access Analyzer a lograr políticas de menor privilegio?
+- [eval_rag.csv] (significado similar, 0.902)
+  - evaluación: ¿Cómo afecta un permissions boundary a los permisos efectivos de un usuario de IAM?
+  - entrenamiento: ¿Cómo se establecen barreras de permisos en varias cuentas?
+- [eval_rag.csv] (significado similar, 0.884)
+  - evaluación: ¿Cómo afecta un permissions boundary a los permisos efectivos de un usuario de IAM?
+  - entrenamiento: ¿Cómo se configura Kerberos en un dominio de Active Directory?
+- [eval_rag.csv] (significado similar, 0.88)
+  - evaluación: Si una cuenta pertenece a una organización con SCP, ¿qué debe cumplirse para que una acción sea permitida?
+  - entrenamiento: ¿Qué es un SLA y qué pasa si el proveedor no lo cumple?
+- [eval_rag.csv] (significado similar, 0.891)
+  - evaluación: ¿Qué aporta Privileged Identity Management (PIM) a la protección de cuentas con privilegios?
+  - entrenamiento: ¿Qué es un principal en un sistema de protección de información?
+- [eval_rag.csv] (significado similar, 0.882)
+  - evaluación: ¿Qué aporta Privileged Identity Management (PIM) a la protección de cuentas con privilegios?
+  - entrenamiento: ¿Qué es una capability en sistemas de protección?
+- [eval_rag.csv] (significado similar, 0.882)
+  - evaluación: ¿Qué aporta Privileged Identity Management (PIM) a la protección de cuentas con privilegios?
+  - entrenamiento: ¿Qué es un permiso en un sistema de control de acceso?
+- [eval_rag.csv] (significado similar, 0.899)
+  - evaluación: ¿Qué aporta Privileged Identity Management (PIM) a la protección de cuentas con privilegios?
+  - entrenamiento: ¿Cómo se aplican permisos de mínimo privilegio con políticas de IAM en AWS?
+- [eval_rag.csv] (significado similar, 0.908)
+  - evaluación: ¿Qué aporta Privileged Identity Management (PIM) a la protección de cuentas con privilegios?
+  - entrenamiento: ¿Cómo ayuda IAM Access Analyzer a lograr políticas de menor privilegio?
+- [eval_rag.csv] (significado similar, 0.888)
+  - evaluación: ¿Qué aporta Privileged Identity Management (PIM) a la protección de cuentas con privilegios?
+  - entrenamiento: ¿Por qué se recomienda exigir autenticación multifactor (MFA)?
+- [eval_rag.csv] (significado similar, 0.888)
+  - evaluación: ¿Qué aporta Privileged Identity Management (PIM) a la protección de cuentas con privilegios?
+  - entrenamiento: ¿Cómo se recomienda proteger las credenciales del usuario raíz?
+- [eval_rag.csv] (significado similar, 0.889)
+  - evaluación: ¿Qué aporta Privileged Identity Management (PIM) a la protección de cuentas con privilegios?
+  - entrenamiento: ¿Cómo se establecen barreras de permisos en varias cuentas?
+- [eval_rag.csv] (significado similar, 0.887)
+  - evaluación: ¿Cuántos propietarios de suscripción recomienda Azure como máximo y por qué?
+  - entrenamiento: ¿Qué le recomienda AWS al cliente para planificar su estrategia de seguridad y cumplimiento?
+- [eval_rag.csv] (significado similar, 0.889)
+  - evaluación: ¿Cuántos propietarios de suscripción recomienda Azure como máximo y por qué?
+  - entrenamiento: ¿Por qué se recomienda empezar con las políticas administradas de AWS y luego restringir?
+- [eval_rag.csv] (significado similar, 0.887)
+  - evaluación: ¿Cuántos propietarios de suscripción recomienda Azure como máximo y por qué?
+  - entrenamiento: ¿Qué es un security principal en Azure?
+- [eval_rag.csv] (significado similar, 0.882)
+  - evaluación: ¿Cuántos propietarios de suscripción recomienda Azure como máximo y por qué?
+  - entrenamiento: ¿Por qué se recomienda exigir autenticación multifactor (MFA)?
+- [eval_rag.csv] (significado similar, 0.885)
+  - evaluación: ¿Cuántos propietarios de suscripción recomienda Azure como máximo y por qué?
+  - entrenamiento: ¿Cuál es el SLA mensual de Azure Virtual Machines con zonas de disponibilidad?
+- [eval_rag.csv] (significado similar, 0.887)
+  - evaluación: ¿Qué recomienda Azure al asignar un rol de administrador privilegiado?
+  - entrenamiento: ¿Qué factores influyen en las responsabilidades de un cliente de AWS?
+- [eval_rag.csv] (significado similar, 0.887)
+  - evaluación: ¿Qué recomienda Azure al asignar un rol de administrador privilegiado?
+  - entrenamiento: ¿Quién debe aplicar parches al sistema operativo invitado en AWS?
+- [eval_rag.csv] (significado similar, 0.884)
+  - evaluación: ¿Qué recomienda Azure al asignar un rol de administrador privilegiado?
+  - entrenamiento: ¿Quién configura el firewall de grupos de seguridad en AWS?
+- [eval_rag.csv] (significado similar, 0.886)
+  - evaluación: ¿Qué recomienda Azure al asignar un rol de administrador privilegiado?
+  - entrenamiento: ¿Qué le recomienda AWS al cliente para planificar su estrategia de seguridad y cumplimiento?
+- [eval_rag.csv] (significado similar, 0.89)
+  - evaluación: ¿Qué recomienda Azure al asignar un rol de administrador privilegiado?
+  - entrenamiento: ¿Cómo se aplican permisos de mínimo privilegio con políticas de IAM en AWS?
+- [eval_rag.csv] (significado similar, 0.894)
+  - evaluación: ¿Qué recomienda Azure al asignar un rol de administrador privilegiado?
+  - entrenamiento: ¿Cómo ayuda IAM Access Analyzer a lograr políticas de menor privilegio?
+- [eval_rag.csv] (significado similar, 0.893)
+  - evaluación: ¿Qué recomienda Azure al asignar un rol de administrador privilegiado?
+  - entrenamiento: ¿Por qué se recomienda empezar con las políticas administradas de AWS y luego restringir?
+- [eval_rag.csv] (significado similar, 0.884)
+  - evaluación: ¿Qué recomienda Azure al asignar un rol de administrador privilegiado?
+  - entrenamiento: ¿Por qué evitar asignar roles amplios en alcances amplios?
+- [eval_rag.csv] (significado similar, 0.881)
+  - evaluación: ¿Qué recomienda Azure al asignar un rol de administrador privilegiado?
+  - entrenamiento: ¿Qué es el control de acceso basado en roles (RBAC)?
+- [eval_rag.csv] (significado similar, 0.908)
+  - evaluación: ¿Qué recomienda Azure al asignar un rol de administrador privilegiado?
+  - entrenamiento: ¿Qué es un security principal en Azure?
+- [eval_rag.csv] (significado similar, 0.888)
+  - evaluación: ¿Qué recomienda Azure al asignar un rol de administrador privilegiado?
+  - entrenamiento: ¿Qué es el alcance (scope) de una asignación de rol?
+- [eval_rag.csv] (significado similar, 0.887)
+  - evaluación: ¿Qué recomienda Azure al asignar un rol de administrador privilegiado?
+  - entrenamiento: ¿Por qué se recomienda exigir autenticación multifactor (MFA)?
+- [eval_rag.csv] (significado similar, 0.88)
+  - evaluación: ¿Qué recomienda Azure al asignar un rol de administrador privilegiado?
+  - entrenamiento: ¿Cómo se recomienda proteger las credenciales del usuario raíz?
+- [eval_rag.csv] (significado similar, 0.893)
+  - evaluación: ¿Qué recomienda Azure al asignar un rol de administrador privilegiado?
+  - entrenamiento: ¿Cómo se configura Kerberos en un dominio de Active Directory?
+- [eval_rag.csv] (significado similar, 0.889)
+  - evaluación: ¿Qué recomienda Azure al asignar un rol de administrador privilegiado?
+  - entrenamiento: ¿Cuál es el SLA mensual de Azure Virtual Machines con zonas de disponibilidad?
+- [eval_rag.csv] (significado similar, 0.881)
+  - evaluación: ¿Qué tipos de políticas ofrece Google Cloud IAM además de las políticas de permitir?
+  - entrenamiento: ¿Qué factores influyen en las responsabilidades de un cliente de AWS?
+- [eval_rag.csv] (significado similar, 0.88)
+  - evaluación: ¿Qué tipos de políticas ofrece Google Cloud IAM además de las políticas de permitir?
+  - entrenamiento: ¿Qué le recomienda AWS al cliente para planificar su estrategia de seguridad y cumplimiento?
+- [eval_rag.csv] (significado similar, 0.88)
+  - evaluación: ¿Qué tipos de políticas ofrece Google Cloud IAM además de las políticas de permitir?
+  - entrenamiento: ¿Cómo define NIST el modelo de servicio IaaS?
+- [eval_rag.csv] (significado similar, 0.91)
+  - evaluación: ¿Qué tipos de políticas ofrece Google Cloud IAM además de las políticas de permitir?
+  - entrenamiento: ¿Cómo se aplican permisos de mínimo privilegio con políticas de IAM en AWS?
+- [eval_rag.csv] (significado similar, 0.894)
+  - evaluación: ¿Qué tipos de políticas ofrece Google Cloud IAM además de las políticas de permitir?
+  - entrenamiento: ¿Cómo ayuda IAM Access Analyzer a lograr políticas de menor privilegio?
+- [eval_rag.csv] (significado similar, 0.888)
+  - evaluación: ¿Qué tipos de políticas ofrece Google Cloud IAM además de las políticas de permitir?
+  - entrenamiento: ¿Por qué se recomienda empezar con las políticas administradas de AWS y luego restringir?
+- [comparacion_10.csv] (significado similar, 0.898)
+  - evaluación: ¿Para qué sirve el presupuesto de error (error budget) y quién define el SLO en el que se basa?
+  - entrenamiento: ¿Qué es un SLA y qué pasa si el proveedor no lo cumple?
+- [comparacion_10.csv] (significado similar, 0.903)
+  - evaluación: ¿Qué administra el cliente en IaaS y qué deja de administrar al pasar a PaaS en Azure?
+  - entrenamiento: ¿Qué factores influyen en las responsabilidades de un cliente de AWS?
+- [comparacion_10.csv] (significado similar, 0.898)
+  - evaluación: ¿Qué administra el cliente en IaaS y qué deja de administrar al pasar a PaaS en Azure?
+  - entrenamiento: ¿Qué componentes opera y controla AWS según el modelo?
+- [comparacion_10.csv] (significado similar, 0.888)
+  - evaluación: ¿Qué administra el cliente en IaaS y qué deja de administrar al pasar a PaaS en Azure?
+  - entrenamiento: ¿Quién debe aplicar parches al sistema operativo invitado en AWS?
+- [comparacion_10.csv] (significado similar, 0.886)
+  - evaluación: ¿Qué administra el cliente en IaaS y qué deja de administrar al pasar a PaaS en Azure?
+  - entrenamiento: ¿Quién configura el firewall de grupos de seguridad en AWS?
+- [comparacion_10.csv] (significado similar, 0.881)
+  - evaluación: ¿Qué administra el cliente en IaaS y qué deja de administrar al pasar a PaaS en Azure?
+  - entrenamiento: ¿Quién protege la seguridad física de las instalaciones del centro de datos en AWS?
+- [comparacion_10.csv] (significado similar, 0.883)
+  - evaluación: ¿Qué administra el cliente en IaaS y qué deja de administrar al pasar a PaaS en Azure?
+  - entrenamiento: ¿Qué le recomienda AWS al cliente para planificar su estrategia de seguridad y cumplimiento?
+- [comparacion_10.csv] (significado similar, 0.895)
+  - evaluación: ¿Qué administra el cliente en IaaS y qué deja de administrar al pasar a PaaS en Azure?
+  - entrenamiento: ¿Cómo define NIST el modelo de servicio IaaS?
+- [comparacion_10.csv] (significado similar, 0.894)
+  - evaluación: ¿Qué administra el cliente en IaaS y qué deja de administrar al pasar a PaaS en Azure?
+  - entrenamiento: ¿Qué es PaaS según NIST?
+- [comparacion_10.csv] (significado similar, 0.886)
+  - evaluación: ¿Qué administra el cliente en IaaS y qué deja de administrar al pasar a PaaS en Azure?
+  - entrenamiento: ¿Qué es SaaS según NIST?
+- [comparacion_10.csv] (significado similar, 0.911)
+  - evaluación: ¿Qué administra el cliente en IaaS y qué deja de administrar al pasar a PaaS en Azure?
+  - entrenamiento: En SaaS, ¿qué controla el consumidor según NIST?
+- [comparacion_10.csv] (significado similar, 0.895)
+  - evaluación: ¿Qué administra el cliente en IaaS y qué deja de administrar al pasar a PaaS en Azure?
+  - entrenamiento: ¿Quién gestiona las cuentas de usuario en un servicio en la nube?
+- [comparacion_10.csv] (significado similar, 0.888)
+  - evaluación: ¿Qué administra el cliente en IaaS y qué deja de administrar al pasar a PaaS en Azure?
+  - entrenamiento: ¿Qué es un SLA y qué pasa si el proveedor no lo cumple?
+- [comparacion_10.csv] (significado similar, 0.887)
+  - evaluación: ¿Qué administra el cliente en IaaS y qué deja de administrar al pasar a PaaS en Azure?
+  - entrenamiento: ¿Cómo se aplican permisos de mínimo privilegio con políticas de IAM en AWS?
+- [comparacion_10.csv] (significado similar, 0.885)
+  - evaluación: ¿Qué administra el cliente en IaaS y qué deja de administrar al pasar a PaaS en Azure?
+  - entrenamiento: ¿Por qué se recomienda empezar con las políticas administradas de AWS y luego restringir?
+- [comparacion_10.csv] (significado similar, 0.893)
+  - evaluación: ¿Qué administra el cliente en IaaS y qué deja de administrar al pasar a PaaS en Azure?
+  - entrenamiento: ¿Qué es un security principal en Azure?
+- [comparacion_10.csv] (significado similar, 0.888)
+  - evaluación: ¿Qué administra el cliente en IaaS y qué deja de administrar al pasar a PaaS en Azure?
+  - entrenamiento: ¿Cuál es el SLA mensual de Azure Virtual Machines con zonas de disponibilidad?
+- [comparacion_10.csv] (significado similar, 0.891)
+  - evaluación: ¿Por qué se recomienda no usar el comodín (*) al crear roles personalizados en Azure?
+  - entrenamiento: ¿Por qué se recomienda empezar con las políticas administradas de AWS y luego restringir?
+- [comparacion_10.csv] (significado similar, 0.889)
+  - evaluación: ¿Por qué se recomienda no usar el comodín (*) al crear roles personalizados en Azure?
+  - entrenamiento: ¿Por qué evitar asignar roles amplios en alcances amplios?
+- [comparacion_10.csv] (significado similar, 0.883)
+  - evaluación: ¿Por qué se recomienda no usar el comodín (*) al crear roles personalizados en Azure?
+  - entrenamiento: ¿Por qué se recomiendan credenciales temporales frente a llaves de larga duración en AWS?
+- [comparacion_10.csv] (significado similar, 0.897)
+  - evaluación: ¿Por qué Azure recomienda asignar roles a grupos y no directamente a usuarios?
+  - entrenamiento: ¿Por qué se recomienda empezar con las políticas administradas de AWS y luego restringir?
+- [comparacion_10.csv] (significado similar, 0.898)
+  - evaluación: ¿Por qué Azure recomienda asignar roles a grupos y no directamente a usuarios?
+  - entrenamiento: ¿Por qué evitar asignar roles amplios en alcances amplios?
+- [comparacion_10.csv] (significado similar, 0.884)
+  - evaluación: ¿Por qué Azure recomienda asignar roles a grupos y no directamente a usuarios?
+  - entrenamiento: ¿Por qué se recomiendan credenciales temporales frente a llaves de larga duración en AWS?
+- [comparacion_10.csv] (significado similar, 0.883)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: ¿Sobre qué periodos suele calcularse el porcentaje de disponibilidad?
+- [comparacion_10.csv] (significado similar, 0.886)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: Si todos estos servicios deben estar arriba para que mi sistema opere: API (99.7%), cola de mensajes (99.97%), ¿qué disponibilidad resulta?
+- [comparacion_10.csv] (significado similar, 0.891)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: Si todos estos servicios deben estar arriba para que mi sistema opere: almacenamiento de objetos (99.99%), cola de mensajes (99.97%), servidor web (99.95%), ¿qué disponibilidad resulta?
+- [comparacion_10.csv] (significado similar, 0.905)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: Mi aplicación necesita que funcionen a la vez almacenamiento de objetos (99%), servidor web (99.6%). ¿Qué disponibilidad total puedo esperar?
+- [comparacion_10.csv] (significado similar, 0.89)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: Mi aplicación necesita que funcionen a la vez pasarela de pagos (99.97%), DNS administrado (99%), caché (99.7%). ¿Qué disponibilidad total puedo esperar?
+- [comparacion_10.csv] (significado similar, 0.894)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: Mi aplicación necesita que funcionen a la vez servicio de autenticación (99.95%), DNS administrado (99.2%), almacenamiento de objetos (99.6%). ¿Qué disponibilidad total puedo esperar?
+- [comparacion_10.csv] (significado similar, 0.881)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: Encadené componentes obligatorios con disponibilidades de API (99%), balanceador (99.8%), almacenamiento de objetos (99.97%). ¿Cuál es el SLA conjunto?
+- [comparacion_10.csv] (significado similar, 0.89)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: Si todos estos servicios deben estar arriba para que mi sistema opere: almacenamiento de objetos (99.97%), pasarela de pagos (99.6%), servidor web (99.8%), ¿qué disponibilidad resulta?
+- [comparacion_10.csv] (significado similar, 0.883)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: Mi aplicación necesita que funcionen a la vez API (99.95%), almacenamiento de objetos (99.2%), pasarela de pagos (99.999%). ¿Qué disponibilidad total puedo esperar?
+- [comparacion_10.csv] (significado similar, 0.908)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: Si todos estos servicios deben estar arriba para que mi sistema opere: pasarela de pagos (99.97%), almacenamiento de objetos (99.8%), balanceador (99.6%), ¿qué disponibilidad resulta?
+- [comparacion_10.csv] (significado similar, 0.909)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: Mi aplicación necesita que funcionen a la vez servidor web (99.5%), base de datos (99.6%), almacenamiento de objetos (99.99%). ¿Qué disponibilidad total puedo esperar?
+- [comparacion_10.csv] (significado similar, 0.888)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: Si todos estos servicios deben estar arriba para que mi sistema opere: almacenamiento de objetos (99.7%), DNS administrado (99.5%), pasarela de pagos (99.6%), ¿qué disponibilidad resulta?
+- [comparacion_10.csv] (significado similar, 0.891)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: Mis nodos redundantes e independientes tienen 99.95%, 99.2% y 99.8%. ¿Qué SLA efectivo ofrece el conjunto?
+- [comparacion_10.csv] (significado similar, 0.886)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: ¿Qué disponibilidad alcanza un clúster activo-activo cuyos nodos tienen 98.5%, 99% y 99.999%?
+- [comparacion_10.csv] (significado similar, 0.887)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: Mis nodos redundantes e independientes tienen 99.99% y 98.5%. ¿Qué SLA efectivo ofrece el conjunto?
+- [comparacion_10.csv] (significado similar, 0.89)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: Mis nodos redundantes e independientes tienen 99.999%, 99.99% y 99.95%. ¿Qué SLA efectivo ofrece el conjunto?
+- [comparacion_10.csv] (significado similar, 0.882)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: ¿Qué disponibilidad alcanza un clúster activo-activo cuyos nodos tienen 99.97% y 99.5%?
+- [comparacion_10.csv] (significado similar, 0.882)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: ¿Qué disponibilidad alcanza un clúster activo-activo cuyos nodos tienen 99.99% y 99.97%?
+- [comparacion_10.csv] (significado similar, 0.908)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: La entrada pasa por un base de datos (99%) y luego por dos caché en paralelo (99.8% y 99.2%). ¿Cuál es la disponibilidad de punta a punta?
+- [comparacion_10.csv] (significado similar, 0.896)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: Un cola de mensajes de 99.8% alimenta a dos balanceador redundantes de 99.2% y 99.97%. ¿Qué disponibilidad extremo a extremo tiene la cadena?
+- [comparacion_10.csv] (significado similar, 0.884)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: La entrada pasa por un servidor web (99%) y luego por dos servicio de autenticación en paralelo (99.8% y 99.999%). ¿Cuál es la disponibilidad de punta a punta?
+- [comparacion_10.csv] (significado similar, 0.884)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: La entrada pasa por un almacenamiento de objetos (98.5%) y luego por dos servicio de autenticación en paralelo (99.999% y 99.97%). ¿Cuál es la disponibilidad de punta a punta?
+- [comparacion_10.csv] (significado similar, 0.883)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: Un almacenamiento de objetos de 99.95% alimenta a dos DNS administrado redundantes de 99.7% y 99%. ¿Qué disponibilidad extremo a extremo tiene la cadena?
+- [comparacion_10.csv] (significado similar, 0.904)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: La entrada pasa por un cola de mensajes (99.2%) y luego por dos balanceador en paralelo (99.99% y 99.97%). ¿Cuál es la disponibilidad de punta a punta?
+- [comparacion_10.csv] (significado similar, 0.882)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: Un servidor web de 98.5% alimenta a dos pasarela de pagos redundantes de 99.5% y 99.2%. ¿Qué disponibilidad extremo a extremo tiene la cadena?
+- [comparacion_10.csv] (significado similar, 0.901)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: Registré 150 minutos de indisponibilidad durante un día. ¿A qué porcentaje de disponibilidad corresponde?
+- [comparacion_10.csv] (significado similar, 0.885)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: Mi sistema estuvo caído 45 minutos en un día. ¿Qué disponibilidad alcanzó?
+- [comparacion_10.csv] (significado similar, 0.904)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: Calcula la disponibilidad de caché (99.99%), API (99.6%), balanceador (99.97%) conectados en serie y cuéntame qué es un SLO.
+- [comparacion_10.csv] (significado similar, 0.886)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: Calcula la disponibilidad de nodos independientes en paralelo con 99% y 98.5%; además, aclárame qué es el RTO.
+- [comparacion_10.csv] (significado similar, 0.89)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: Calcula la disponibilidad de nodos independientes en paralelo con 99.6%, 99.99% y 99%; además, aclárame qué es un SLI.
+- [comparacion_10.csv] (significado similar, 0.889)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: Calcula la disponibilidad de nodos independientes en paralelo con 99.5% y 98.5%; además, aclárame qué es un SLO.
+- [comparacion_10.csv] (significado similar, 0.89)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: Calcula la disponibilidad de nodos independientes en paralelo con 99.7%, 99.95% y 98.5%; además, aclárame qué es un SLI.
+- [comparacion_10.csv] (significado similar, 0.885)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: Calcula la disponibilidad de nodos independientes en paralelo con 98.5%, 99.6% y 99.7%; además, aclárame qué es el RTO.
+- [comparacion_10.csv] (significado similar, 0.899)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: Si mi servicio promete 99.999% de uptime, ¿cuánta inactividad acepta por año? Y de paso explícame qué es la disponibilidad de un servicio.
+- [comparacion_10.csv] (significado similar, 0.881)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: Si mi servicio promete 99.5% de uptime, ¿cuánta inactividad acepta por año? Y de paso explícame qué es un SLO.
+- [comparacion_10.csv] (significado similar, 0.897)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: Si mi servicio promete 99.8% de uptime, ¿cuánta inactividad acepta por semana? Y de paso explícame qué es la disponibilidad de un servicio.
+- [comparacion_10.csv] (significado similar, 0.896)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: Si mi servicio promete 99.99% de uptime, ¿cuánta inactividad acepta por año? Y de paso explícame qué significan los «nueves» de disponibilidad.
+- [comparacion_10.csv] (significado similar, 0.881)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: Si mi servicio promete 98% de uptime, ¿cuánta inactividad acepta por mes? Y de paso explícame qué consecuencias tiene incumplir un SLA.
+- [comparacion_10.csv] (significado similar, 0.905)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: Si mi servicio promete 99.8% de uptime, ¿cuánta inactividad acepta por mes? Y de paso explícame qué es la disponibilidad de un servicio.
+- [comparacion_10.csv] (significado similar, 0.895)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: Si mi servicio promete 99.99% de uptime, ¿cuánta inactividad acepta por día? Y de paso explícame qué significan los «nueves» de disponibilidad.
+- [comparacion_10.csv] (significado similar, 0.884)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: Tuve 15 minutos de caída en una semana: ¿qué disponibilidad logré? También quiero saber qué es el RTO.
+- [comparacion_10.csv] (significado similar, 0.882)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: Tuve 4 minutos de caída en un día: ¿qué disponibilidad logré? También quiero saber qué es el RTO.
+- [comparacion_10.csv] (significado similar, 0.884)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: Quiero la disponibilidad de dos servicios en serie, de 120% y 99.5%, y también qué es un SLI.
+- [comparacion_10.csv] (significado similar, 0.899)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: ¿Qué disponibilidad da un nodo de 100.5% en paralelo con otro de 99%? Explica también qué es la disponibilidad.
+- [comparacion_10.csv] (significado similar, 0.905)
+  - evaluación: Un balanceador de 99.99% está en serie con una base de datos de 99.93%. ¿Qué disponibilidad total tienen y cuántos minutos al mes pueden estar caídos?
+  - entrenamiento: Calcula la disponibilidad en serie de 99.9% y 'alta' y explica qué es la disponibilidad.
+- [comparacion_10.csv] (significado similar, 0.906)
+  - evaluación: ¿Cuántos minutos al año puede estar caído un servicio con 99.98% de disponibilidad?
+  - entrenamiento: ¿Qué es la disponibilidad de un servicio?
+- [comparacion_10.csv] (significado similar, 0.895)
+  - evaluación: ¿Cuántos minutos al año puede estar caído un servicio con 99.98% de disponibilidad?
+  - entrenamiento: ¿Qué significa «cinco nueves» de disponibilidad?
+- [comparacion_10.csv] (significado similar, 0.88)
+  - evaluación: ¿Cuántos minutos al año puede estar caído un servicio con 99.98% de disponibilidad?
+  - entrenamiento: ¿Cómo se mide la disponibilidad contando solicitudes exitosas y fallidas?
+- [comparacion_10.csv] (significado similar, 0.916)
+  - evaluación: ¿Cuántos minutos al año puede estar caído un servicio con 99.98% de disponibilidad?
+  - entrenamiento: ¿Sobre qué periodos suele calcularse el porcentaje de disponibilidad?
+- [comparacion_10.csv] (significado similar, 0.909)
+  - evaluación: ¿Cuántos minutos al año puede estar caído un servicio con 99.98% de disponibilidad?
+  - entrenamiento: Si todos estos servicios deben estar arriba para que mi sistema opere: API (99.7%), cola de mensajes (99.97%), ¿qué disponibilidad resulta?
+- [comparacion_10.csv] (significado similar, 0.905)
+  - evaluación: ¿Cuántos minutos al año puede estar caído un servicio con 99.98% de disponibilidad?
+  - entrenamiento: Si todos estos servicios deben estar arriba para que mi sistema opere: almacenamiento de objetos (99.99%), cola de mensajes (99.97%), servidor web (99.95%), ¿qué disponibilidad resulta?
+- [comparacion_10.csv] (significado similar, 0.887)
+  - evaluación: ¿Cuántos minutos al año puede estar caído un servicio con 99.98% de disponibilidad?
+  - entrenamiento: Mi aplicación necesita que funcionen a la vez almacenamiento de objetos (99%), servidor web (99.6%). ¿Qué disponibilidad total puedo esperar?
+- [comparacion_10.csv] (significado similar, 0.903)
+  - evaluación: ¿Cuántos minutos al año puede estar caído un servicio con 99.98% de disponibilidad?
+  - entrenamiento: Si todos estos servicios deben estar arriba para que mi sistema opere: almacenamiento de objetos (99.97%), pasarela de pagos (99.6%), servidor web (99.8%), ¿qué disponibilidad resulta?
+- [comparacion_10.csv] (significado similar, 0.905)
+  - evaluación: ¿Cuántos minutos al año puede estar caído un servicio con 99.98% de disponibilidad?
+  - entrenamiento: Si todos estos servicios deben estar arriba para que mi sistema opere: pasarela de pagos (99.2%), API (98.5%), ¿qué disponibilidad resulta?
+- [comparacion_10.csv] (significado similar, 0.901)
+  - evaluación: ¿Cuántos minutos al año puede estar caído un servicio con 99.98% de disponibilidad?
+  - entrenamiento: Si todos estos servicios deben estar arriba para que mi sistema opere: pasarela de pagos (99.97%), almacenamiento de objetos (99.8%), balanceador (99.6%), ¿qué disponibilidad resulta?
+- [comparacion_10.csv] (significado similar, 0.901)
+  - evaluación: ¿Cuántos minutos al año puede estar caído un servicio con 99.98% de disponibilidad?
+  - entrenamiento: Si todos estos servicios deben estar arriba para que mi sistema opere: almacenamiento de objetos (99.7%), DNS administrado (99.5%), pasarela de pagos (99.6%), ¿qué disponibilidad resulta?
+- [comparacion_10.csv] (significado similar, 0.899)
+  - evaluación: ¿Cuántos minutos al año puede estar caído un servicio con 99.98% de disponibilidad?
+  - entrenamiento: ¿Qué disponibilidad alcanza un clúster activo-activo cuyos nodos tienen 98.5%, 99% y 99.999%?
+- [comparacion_10.csv] (significado similar, 0.898)
+  - evaluación: ¿Cuántos minutos al año puede estar caído un servicio con 99.98% de disponibilidad?
+  - entrenamiento: ¿Qué disponibilidad alcanza un clúster activo-activo cuyos nodos tienen 99.97% y 99.5%?
+- [comparacion_10.csv] (significado similar, 0.898)
+  - evaluación: ¿Cuántos minutos al año puede estar caído un servicio con 99.98% de disponibilidad?
+  - entrenamiento: ¿Qué disponibilidad alcanza un clúster activo-activo cuyos nodos tienen 99.99% y 99.97%?
+- [comparacion_10.csv] (significado similar, 0.911)
+  - evaluación: ¿Cuántos minutos al año puede estar caído un servicio con 99.98% de disponibilidad?
+  - entrenamiento: Si contrato 99.95% de uptime, ¿cuánto tiempo de inactividad tolero por mes?
+- [comparacion_10.csv] (significado similar, 0.906)
+  - evaluación: ¿Cuántos minutos al año puede estar caído un servicio con 99.98% de disponibilidad?
+  - entrenamiento: Si contrato 98% de uptime, ¿cuánto tiempo de inactividad tolero por día?
+- [comparacion_10.csv] (significado similar, 0.903)
+  - evaluación: ¿Cuántos minutos al año puede estar caído un servicio con 99.98% de disponibilidad?
+  - entrenamiento: Si contrato 98% de uptime, ¿cuánto tiempo de inactividad tolero por semana?
+- [comparacion_10.csv] (significado similar, 0.913)
+  - evaluación: ¿Cuántos minutos al año puede estar caído un servicio con 99.98% de disponibilidad?
+  - entrenamiento: Registré 150 minutos de indisponibilidad durante un día. ¿A qué porcentaje de disponibilidad corresponde?
+- [comparacion_10.csv] (significado similar, 0.914)
+  - evaluación: ¿Cuántos minutos al año puede estar caído un servicio con 99.98% de disponibilidad?
+  - entrenamiento: Mi sistema estuvo caído 45 minutos en un día. ¿Qué disponibilidad alcanzó?
+- [comparacion_10.csv] (significado similar, 0.919)
+  - evaluación: ¿Cuántos minutos al año puede estar caído un servicio con 99.98% de disponibilidad?
+  - entrenamiento: Si mi servicio promete 99.999% de uptime, ¿cuánta inactividad acepta por año? Y de paso explícame qué es la disponibilidad de un servicio.
+- [comparacion_10.csv] (significado similar, 0.902)
+  - evaluación: ¿Cuántos minutos al año puede estar caído un servicio con 99.98% de disponibilidad?
+  - entrenamiento: Si mi servicio promete 99.5% de uptime, ¿cuánta inactividad acepta por año? Y de paso explícame qué es un SLO.
+- [comparacion_10.csv] (significado similar, 0.91)
+  - evaluación: ¿Cuántos minutos al año puede estar caído un servicio con 99.98% de disponibilidad?
+  - entrenamiento: Si mi servicio promete 99.8% de uptime, ¿cuánta inactividad acepta por semana? Y de paso explícame qué es la disponibilidad de un servicio.
+- [comparacion_10.csv] (significado similar, 0.913)
+  - evaluación: ¿Cuántos minutos al año puede estar caído un servicio con 99.98% de disponibilidad?
+  - entrenamiento: Si mi servicio promete 99.99% de uptime, ¿cuánta inactividad acepta por año? Y de paso explícame qué significan los «nueves» de disponibilidad.
+- [comparacion_10.csv] (significado similar, 0.894)
+  - evaluación: ¿Cuántos minutos al año puede estar caído un servicio con 99.98% de disponibilidad?
+  - entrenamiento: Si mi servicio promete 98% de uptime, ¿cuánta inactividad acepta por mes? Y de paso explícame qué consecuencias tiene incumplir un SLA.
+- [comparacion_10.csv] (significado similar, 0.913)
+  - evaluación: ¿Cuántos minutos al año puede estar caído un servicio con 99.98% de disponibilidad?
+  - entrenamiento: Si mi servicio promete 99.8% de uptime, ¿cuánta inactividad acepta por mes? Y de paso explícame qué es la disponibilidad de un servicio.
+- [comparacion_10.csv] (significado similar, 0.893)
+  - evaluación: ¿Cuántos minutos al año puede estar caído un servicio con 99.98% de disponibilidad?
+  - entrenamiento: Si mi servicio promete 99% de uptime, ¿cuánta inactividad acepta por día? Y de paso explícame qué es un SLI.
+- [comparacion_10.csv] (significado similar, 0.903)
+  - evaluación: ¿Cuántos minutos al año puede estar caído un servicio con 99.98% de disponibilidad?
+  - entrenamiento: Si mi servicio promete 99.99% de uptime, ¿cuánta inactividad acepta por día? Y de paso explícame qué significan los «nueves» de disponibilidad.
+- [comparacion_10.csv] (significado similar, 0.892)
+  - evaluación: ¿Cuántos minutos al año puede estar caído un servicio con 99.98% de disponibilidad?
+  - entrenamiento: Tuve 60 minutos de caída en un día: ¿qué disponibilidad logré? También quiero saber qué es un SLO.
+- [comparacion_10.csv] (significado similar, 0.897)
+  - evaluación: ¿Cuántos minutos al año puede estar caído un servicio con 99.98% de disponibilidad?
+  - entrenamiento: Tuve 15 minutos de caída en una semana: ¿qué disponibilidad logré? También quiero saber qué es el RTO.
+- [comparacion_10.csv] (significado similar, 0.896)
+  - evaluación: ¿Cuántos minutos al año puede estar caído un servicio con 99.98% de disponibilidad?
+  - entrenamiento: Tuve 4 minutos de caída en un día: ¿qué disponibilidad logré? También quiero saber qué es el RTO.
+- [comparacion_10.csv] (significado similar, 0.899)
+  - evaluación: ¿Cuántos minutos al año puede estar caído un servicio con 99.98% de disponibilidad?
+  - entrenamiento: ¿Qué disponibilidad da un nodo de 100.5% en paralelo con otro de 99%? Explica también qué es la disponibilidad.
+- [comparacion_10.csv] (significado similar, 0.889)
+  - evaluación: ¿Cuántos minutos al año puede estar caído un servicio con 99.98% de disponibilidad?
+  - entrenamiento: Calcula la disponibilidad de un servicio de 250% y dime qué significan los nueves.
+- [comparacion_10.csv] (significado similar, 0.892)
+  - evaluación: ¿Cuántos minutos al año puede estar caído un servicio con 99.98% de disponibilidad?
+  - entrenamiento: Tuve 2000 minutos de caída en un día, ¿qué disponibilidad logré? Explícame qué es el RTO.
+- [comparacion_10.csv] (significado similar, 0.884)
+  - evaluación: ¿Cuántos minutos al año puede estar caído un servicio con 99.98% de disponibilidad?
+  - entrenamiento: Mi sistema estuvo caído 10 minutos en un siglo, ¿qué disponibilidad es? Cuéntame qué es un SLI.
+- [comparacion_10.csv] (significado similar, 0.887)
+  - evaluación: ¿Cuántos minutos al año puede estar caído un servicio con 99.98% de disponibilidad?
+  - entrenamiento: Calcula la disponibilidad en serie de 99.9% y 'alta' y explica qué es la disponibilidad.
+- [comparacion_10.csv] (significado similar, 0.884)
+  - evaluación: Tengo tres réplicas independientes de 99.5% cada una en paralelo. ¿Qué disponibilidad logro?
+  - entrenamiento: Si todos estos servicios deben estar arriba para que mi sistema opere: API (99.7%), cola de mensajes (99.97%), ¿qué disponibilidad resulta?
+- [comparacion_10.csv] (significado similar, 0.88)
+  - evaluación: Tengo tres réplicas independientes de 99.5% cada una en paralelo. ¿Qué disponibilidad logro?
+  - entrenamiento: Si todos estos servicios deben estar arriba para que mi sistema opere: almacenamiento de objetos (99.99%), cola de mensajes (99.97%), servidor web (99.95%), ¿qué disponibilidad resulta?
+- [comparacion_10.csv] (significado similar, 0.906)
+  - evaluación: Tengo tres réplicas independientes de 99.5% cada una en paralelo. ¿Qué disponibilidad logro?
+  - entrenamiento: Mi aplicación necesita que funcionen a la vez almacenamiento de objetos (99%), servidor web (99.6%). ¿Qué disponibilidad total puedo esperar?
+- [comparacion_10.csv] (significado similar, 0.896)
+  - evaluación: Tengo tres réplicas independientes de 99.5% cada una en paralelo. ¿Qué disponibilidad logro?
+  - entrenamiento: Mi aplicación necesita que funcionen a la vez pasarela de pagos (99.97%), DNS administrado (99%), caché (99.7%). ¿Qué disponibilidad total puedo esperar?
+- [comparacion_10.csv] (significado similar, 0.893)
+  - evaluación: Tengo tres réplicas independientes de 99.5% cada una en paralelo. ¿Qué disponibilidad logro?
+  - entrenamiento: Mi aplicación necesita que funcionen a la vez servicio de autenticación (99.95%), DNS administrado (99.2%), almacenamiento de objetos (99.6%). ¿Qué disponibilidad total puedo esperar?
+- [comparacion_10.csv] (significado similar, 0.886)
+  - evaluación: Tengo tres réplicas independientes de 99.5% cada una en paralelo. ¿Qué disponibilidad logro?
+  - entrenamiento: Si todos estos servicios deben estar arriba para que mi sistema opere: almacenamiento de objetos (99.97%), pasarela de pagos (99.6%), servidor web (99.8%), ¿qué disponibilidad resulta?
+- [comparacion_10.csv] (significado similar, 0.893)
+  - evaluación: Tengo tres réplicas independientes de 99.5% cada una en paralelo. ¿Qué disponibilidad logro?
+  - entrenamiento: Si todos estos servicios deben estar arriba para que mi sistema opere: pasarela de pagos (99.2%), API (98.5%), ¿qué disponibilidad resulta?
+- [comparacion_10.csv] (significado similar, 0.893)
+  - evaluación: Tengo tres réplicas independientes de 99.5% cada una en paralelo. ¿Qué disponibilidad logro?
+  - entrenamiento: Mi aplicación necesita que funcionen a la vez API (99.95%), almacenamiento de objetos (99.2%), pasarela de pagos (99.999%). ¿Qué disponibilidad total puedo esperar?
+- [comparacion_10.csv] (significado similar, 0.887)
+  - evaluación: Tengo tres réplicas independientes de 99.5% cada una en paralelo. ¿Qué disponibilidad logro?
+  - entrenamiento: Si todos estos servicios deben estar arriba para que mi sistema opere: pasarela de pagos (99.97%), almacenamiento de objetos (99.8%), balanceador (99.6%), ¿qué disponibilidad resulta?
+- [comparacion_10.csv] (significado similar, 0.897)
+  - evaluación: Tengo tres réplicas independientes de 99.5% cada una en paralelo. ¿Qué disponibilidad logro?
+  - entrenamiento: Mi aplicación necesita que funcionen a la vez servidor web (99.5%), base de datos (99.6%), almacenamiento de objetos (99.99%). ¿Qué disponibilidad total puedo esperar?
+- [comparacion_10.csv] (significado similar, 0.886)
+  - evaluación: Tengo tres réplicas independientes de 99.5% cada una en paralelo. ¿Qué disponibilidad logro?
+  - entrenamiento: Si todos estos servicios deben estar arriba para que mi sistema opere: almacenamiento de objetos (99.7%), DNS administrado (99.5%), pasarela de pagos (99.6%), ¿qué disponibilidad resulta?
+- [comparacion_10.csv] (significado similar, 0.903)
+  - evaluación: Tengo tres réplicas independientes de 99.5% cada una en paralelo. ¿Qué disponibilidad logro?
+  - entrenamiento: Mis nodos redundantes e independientes tienen 99.95%, 99.2% y 99.8%. ¿Qué SLA efectivo ofrece el conjunto?
+- [comparacion_10.csv] (significado similar, 0.882)
+  - evaluación: Tengo tres réplicas independientes de 99.5% cada una en paralelo. ¿Qué disponibilidad logro?
+  - entrenamiento: ¿Qué disponibilidad alcanza un clúster activo-activo cuyos nodos tienen 98.5%, 99% y 99.999%?
+- [comparacion_10.csv] (significado similar, 0.901)
+  - evaluación: Tengo tres réplicas independientes de 99.5% cada una en paralelo. ¿Qué disponibilidad logro?
+  - entrenamiento: Mis nodos redundantes e independientes tienen 99.99% y 98.5%. ¿Qué SLA efectivo ofrece el conjunto?
+- [comparacion_10.csv] (significado similar, 0.898)
+  - evaluación: Tengo tres réplicas independientes de 99.5% cada una en paralelo. ¿Qué disponibilidad logro?
+  - entrenamiento: Mis nodos redundantes e independientes tienen 99.999%, 99.99% y 99.95%. ¿Qué SLA efectivo ofrece el conjunto?
+- [comparacion_10.csv] (significado similar, 0.884)
+  - evaluación: Tengo tres réplicas independientes de 99.5% cada una en paralelo. ¿Qué disponibilidad logro?
+  - entrenamiento: La entrada pasa por un base de datos (99%) y luego por dos caché en paralelo (99.8% y 99.2%). ¿Cuál es la disponibilidad de punta a punta?
+- [comparacion_10.csv] (significado similar, 0.885)
+  - evaluación: Tengo tres réplicas independientes de 99.5% cada una en paralelo. ¿Qué disponibilidad logro?
+  - entrenamiento: La entrada pasa por un API (99.95%) y luego por dos pasarela de pagos en paralelo (99.99% y 99.5%). ¿Cuál es la disponibilidad de punta a punta?
+- [comparacion_10.csv] (significado similar, 0.884)
+  - evaluación: Tengo tres réplicas independientes de 99.5% cada una en paralelo. ¿Qué disponibilidad logro?
+  - entrenamiento: Un servidor web de 98.5% alimenta a dos pasarela de pagos redundantes de 99.5% y 99.2%. ¿Qué disponibilidad extremo a extremo tiene la cadena?
+- [comparacion_10.csv] (significado similar, 0.895)
+  - evaluación: Tengo tres réplicas independientes de 99.5% cada una en paralelo. ¿Qué disponibilidad logro?
+  - entrenamiento: Registré 150 minutos de indisponibilidad durante un día. ¿A qué porcentaje de disponibilidad corresponde?
+- [comparacion_10.csv] (significado similar, 0.913)
+  - evaluación: Tengo tres réplicas independientes de 99.5% cada una en paralelo. ¿Qué disponibilidad logro?
+  - entrenamiento: Calcula la disponibilidad de nodos independientes en paralelo con 99% y 98.5%; además, aclárame qué es el RTO.
+- [comparacion_10.csv] (significado similar, 0.908)
+  - evaluación: Tengo tres réplicas independientes de 99.5% cada una en paralelo. ¿Qué disponibilidad logro?
+  - entrenamiento: Calcula la disponibilidad de nodos independientes en paralelo con 99.6%, 99.99% y 99%; además, aclárame qué es un SLI.
+- [comparacion_10.csv] (significado similar, 0.911)
+  - evaluación: Tengo tres réplicas independientes de 99.5% cada una en paralelo. ¿Qué disponibilidad logro?
+  - entrenamiento: Calcula la disponibilidad de nodos independientes en paralelo con 99.5% y 98.5%; además, aclárame qué es un SLO.
+- [comparacion_10.csv] (significado similar, 0.912)
+  - evaluación: Tengo tres réplicas independientes de 99.5% cada una en paralelo. ¿Qué disponibilidad logro?
+  - entrenamiento: Calcula la disponibilidad de nodos independientes en paralelo con 99.7%, 99.95% y 98.5%; además, aclárame qué es un SLI.
+- [comparacion_10.csv] (significado similar, 0.913)
+  - evaluación: Tengo tres réplicas independientes de 99.5% cada una en paralelo. ¿Qué disponibilidad logro?
+  - entrenamiento: Calcula la disponibilidad de nodos independientes en paralelo con 98.5%, 99.6% y 99.7%; además, aclárame qué es el RTO.
+- [comparacion_10.csv] (significado similar, 0.881)
+  - evaluación: Tengo tres réplicas independientes de 99.5% cada una en paralelo. ¿Qué disponibilidad logro?
+  - entrenamiento: Si mi servicio promete 99.8% de uptime, ¿cuánta inactividad acepta por semana? Y de paso explícame qué es la disponibilidad de un servicio.
+- [comparacion_10.csv] (significado similar, 0.881)
+  - evaluación: Tengo tres réplicas independientes de 99.5% cada una en paralelo. ¿Qué disponibilidad logro?
+  - entrenamiento: Si mi servicio promete 99.8% de uptime, ¿cuánta inactividad acepta por mes? Y de paso explícame qué es la disponibilidad de un servicio.
+- [comparacion_10.csv] (significado similar, 0.883)
+  - evaluación: Tengo tres réplicas independientes de 99.5% cada una en paralelo. ¿Qué disponibilidad logro?
+  - entrenamiento: Quiero la disponibilidad de dos servicios en serie, de 120% y 99.5%, y también qué es un SLI.
+- [comparacion_10.csv] (significado similar, 0.904)
+  - evaluación: Tengo tres réplicas independientes de 99.5% cada una en paralelo. ¿Qué disponibilidad logro?
+  - entrenamiento: ¿Qué disponibilidad da un nodo de 100.5% en paralelo con otro de 99%? Explica también qué es la disponibilidad.
+- [comparacion_10.csv] (significado similar, 0.884)
+  - evaluación: Tengo tres réplicas independientes de 99.5% cada una en paralelo. ¿Qué disponibilidad logro?
+  - entrenamiento: Calcula la disponibilidad en serie de 99.9% y 'alta' y explica qué es la disponibilidad.
+- [comparacion_10.csv] (significado similar, 0.886)
+  - evaluación: Dos servidores de 99.7% en paralelo detrás de un balanceador de 99.99%: calcula la disponibilidad total y explica por qué la redundancia mejora el resultado.
+  - entrenamiento: Si todos estos servicios deben estar arriba para que mi sistema opere: almacenamiento de objetos (99.99%), cola de mensajes (99.97%), servidor web (99.95%), ¿qué disponibilidad resulta?
+- [comparacion_10.csv] (significado similar, 0.9)
+  - evaluación: Dos servidores de 99.7% en paralelo detrás de un balanceador de 99.99%: calcula la disponibilidad total y explica por qué la redundancia mejora el resultado.
+  - entrenamiento: Mi aplicación necesita que funcionen a la vez almacenamiento de objetos (99%), servidor web (99.6%). ¿Qué disponibilidad total puedo esperar?
+- [comparacion_10.csv] (significado similar, 0.887)
+  - evaluación: Dos servidores de 99.7% en paralelo detrás de un balanceador de 99.99%: calcula la disponibilidad total y explica por qué la redundancia mejora el resultado.
+  - entrenamiento: Mi aplicación necesita que funcionen a la vez pasarela de pagos (99.97%), DNS administrado (99%), caché (99.7%). ¿Qué disponibilidad total puedo esperar?
+- [comparacion_10.csv] (significado similar, 0.891)
+  - evaluación: Dos servidores de 99.7% en paralelo detrás de un balanceador de 99.99%: calcula la disponibilidad total y explica por qué la redundancia mejora el resultado.
+  - entrenamiento: Mi aplicación necesita que funcionen a la vez servicio de autenticación (99.95%), DNS administrado (99.2%), almacenamiento de objetos (99.6%). ¿Qué disponibilidad total puedo esperar?
+- [comparacion_10.csv] (significado similar, 0.889)
+  - evaluación: Dos servidores de 99.7% en paralelo detrás de un balanceador de 99.99%: calcula la disponibilidad total y explica por qué la redundancia mejora el resultado.
+  - entrenamiento: Si todos estos servicios deben estar arriba para que mi sistema opere: almacenamiento de objetos (99.97%), pasarela de pagos (99.6%), servidor web (99.8%), ¿qué disponibilidad resulta?
+- [comparacion_10.csv] (significado similar, 0.883)
+  - evaluación: Dos servidores de 99.7% en paralelo detrás de un balanceador de 99.99%: calcula la disponibilidad total y explica por qué la redundancia mejora el resultado.
+  - entrenamiento: Mi aplicación necesita que funcionen a la vez API (99.95%), almacenamiento de objetos (99.2%), pasarela de pagos (99.999%). ¿Qué disponibilidad total puedo esperar?
+- [comparacion_10.csv] (significado similar, 0.901)
+  - evaluación: Dos servidores de 99.7% en paralelo detrás de un balanceador de 99.99%: calcula la disponibilidad total y explica por qué la redundancia mejora el resultado.
+  - entrenamiento: Si todos estos servicios deben estar arriba para que mi sistema opere: pasarela de pagos (99.97%), almacenamiento de objetos (99.8%), balanceador (99.6%), ¿qué disponibilidad resulta?
+- [comparacion_10.csv] (significado similar, 0.903)
+  - evaluación: Dos servidores de 99.7% en paralelo detrás de un balanceador de 99.99%: calcula la disponibilidad total y explica por qué la redundancia mejora el resultado.
+  - entrenamiento: Mi aplicación necesita que funcionen a la vez servidor web (99.5%), base de datos (99.6%), almacenamiento de objetos (99.99%). ¿Qué disponibilidad total puedo esperar?
+- [comparacion_10.csv] (significado similar, 0.881)
+  - evaluación: Dos servidores de 99.7% en paralelo detrás de un balanceador de 99.99%: calcula la disponibilidad total y explica por qué la redundancia mejora el resultado.
+  - entrenamiento: Si todos estos servicios deben estar arriba para que mi sistema opere: almacenamiento de objetos (99.7%), DNS administrado (99.5%), pasarela de pagos (99.6%), ¿qué disponibilidad resulta?
+- [comparacion_10.csv] (significado similar, 0.88)
+  - evaluación: Dos servidores de 99.7% en paralelo detrás de un balanceador de 99.99%: calcula la disponibilidad total y explica por qué la redundancia mejora el resultado.
+  - entrenamiento: Mis nodos redundantes e independientes tienen 99.95%, 99.2% y 99.8%. ¿Qué SLA efectivo ofrece el conjunto?
+- [comparacion_10.csv] (significado similar, 0.889)
+  - evaluación: Dos servidores de 99.7% en paralelo detrás de un balanceador de 99.99%: calcula la disponibilidad total y explica por qué la redundancia mejora el resultado.
+  - entrenamiento: La entrada pasa por un base de datos (99%) y luego por dos caché en paralelo (99.8% y 99.2%). ¿Cuál es la disponibilidad de punta a punta?
+- [comparacion_10.csv] (significado similar, 0.9)
+  - evaluación: Dos servidores de 99.7% en paralelo detrás de un balanceador de 99.99%: calcula la disponibilidad total y explica por qué la redundancia mejora el resultado.
+  - entrenamiento: Un cola de mensajes de 99.8% alimenta a dos balanceador redundantes de 99.2% y 99.97%. ¿Qué disponibilidad extremo a extremo tiene la cadena?
+- [comparacion_10.csv] (significado similar, 0.884)
+  - evaluación: Dos servidores de 99.7% en paralelo detrás de un balanceador de 99.99%: calcula la disponibilidad total y explica por qué la redundancia mejora el resultado.
+  - entrenamiento: La entrada pasa por un servidor web (99%) y luego por dos servicio de autenticación en paralelo (99.8% y 99.999%). ¿Cuál es la disponibilidad de punta a punta?
+- [comparacion_10.csv] (significado similar, 0.887)
+  - evaluación: Dos servidores de 99.7% en paralelo detrás de un balanceador de 99.99%: calcula la disponibilidad total y explica por qué la redundancia mejora el resultado.
+  - entrenamiento: Un almacenamiento de objetos de 99.95% alimenta a dos DNS administrado redundantes de 99.7% y 99%. ¿Qué disponibilidad extremo a extremo tiene la cadena?
+- [comparacion_10.csv] (significado similar, 0.899)
+  - evaluación: Dos servidores de 99.7% en paralelo detrás de un balanceador de 99.99%: calcula la disponibilidad total y explica por qué la redundancia mejora el resultado.
+  - entrenamiento: La entrada pasa por un cola de mensajes (99.2%) y luego por dos balanceador en paralelo (99.99% y 99.97%). ¿Cuál es la disponibilidad de punta a punta?
+- [comparacion_10.csv] (significado similar, 0.88)
+  - evaluación: Dos servidores de 99.7% en paralelo detrás de un balanceador de 99.99%: calcula la disponibilidad total y explica por qué la redundancia mejora el resultado.
+  - entrenamiento: La entrada pasa por un API (99.95%) y luego por dos pasarela de pagos en paralelo (99.99% y 99.5%). ¿Cuál es la disponibilidad de punta a punta?
+- [comparacion_10.csv] (significado similar, 0.899)
+  - evaluación: Dos servidores de 99.7% en paralelo detrás de un balanceador de 99.99%: calcula la disponibilidad total y explica por qué la redundancia mejora el resultado.
+  - entrenamiento: Un servidor web de 98.5% alimenta a dos pasarela de pagos redundantes de 99.5% y 99.2%. ¿Qué disponibilidad extremo a extremo tiene la cadena?
+- [comparacion_10.csv] (significado similar, 0.894)
+  - evaluación: Dos servidores de 99.7% en paralelo detrás de un balanceador de 99.99%: calcula la disponibilidad total y explica por qué la redundancia mejora el resultado.
+  - entrenamiento: Calcula la disponibilidad de caché (99.99%), API (99.6%), balanceador (99.97%) conectados en serie y cuéntame qué es un SLO.
+- [comparacion_10.csv] (significado similar, 0.91)
+  - evaluación: Dos servidores de 99.7% en paralelo detrás de un balanceador de 99.99%: calcula la disponibilidad total y explica por qué la redundancia mejora el resultado.
+  - entrenamiento: Calcula la disponibilidad de nodos independientes en paralelo con 99% y 98.5%; además, aclárame qué es el RTO.
+- [comparacion_10.csv] (significado similar, 0.905)
+  - evaluación: Dos servidores de 99.7% en paralelo detrás de un balanceador de 99.99%: calcula la disponibilidad total y explica por qué la redundancia mejora el resultado.
+  - entrenamiento: Calcula la disponibilidad de nodos independientes en paralelo con 99.6%, 99.99% y 99%; además, aclárame qué es un SLI.
+- [comparacion_10.csv] (significado similar, 0.912)
+  - evaluación: Dos servidores de 99.7% en paralelo detrás de un balanceador de 99.99%: calcula la disponibilidad total y explica por qué la redundancia mejora el resultado.
+  - entrenamiento: Calcula la disponibilidad de nodos independientes en paralelo con 99.5% y 98.5%; además, aclárame qué es un SLO.
+- [comparacion_10.csv] (significado similar, 0.904)
+  - evaluación: Dos servidores de 99.7% en paralelo detrás de un balanceador de 99.99%: calcula la disponibilidad total y explica por qué la redundancia mejora el resultado.
+  - entrenamiento: Calcula la disponibilidad de nodos independientes en paralelo con 99.7%, 99.95% y 98.5%; además, aclárame qué es un SLI.
+- [comparacion_10.csv] (significado similar, 0.906)
+  - evaluación: Dos servidores de 99.7% en paralelo detrás de un balanceador de 99.99%: calcula la disponibilidad total y explica por qué la redundancia mejora el resultado.
+  - entrenamiento: Calcula la disponibilidad de nodos independientes en paralelo con 98.5%, 99.6% y 99.7%; además, aclárame qué es el RTO.
+- [comparacion_10.csv] (significado similar, 0.905)
+  - evaluación: Dos servidores de 99.7% en paralelo detrás de un balanceador de 99.99%: calcula la disponibilidad total y explica por qué la redundancia mejora el resultado.
+  - entrenamiento: ¿Qué disponibilidad da un nodo de 100.5% en paralelo con otro de 99%? Explica también qué es la disponibilidad.
+- [comparacion_10.csv] (significado similar, 0.885)
+  - evaluación: Dos servidores de 99.7% en paralelo detrás de un balanceador de 99.99%: calcula la disponibilidad total y explica por qué la redundancia mejora el resultado.
+  - entrenamiento: Calcula el SLA en paralelo de 99.9% y 130% e indica qué es un SLO.
+- [comparacion_10.csv] (significado similar, 0.906)
+  - evaluación: Dos servidores de 99.7% en paralelo detrás de un balanceador de 99.99%: calcula la disponibilidad total y explica por qué la redundancia mejora el resultado.
+  - entrenamiento: Calcula la disponibilidad en serie de 99.9% y 'alta' y explica qué es la disponibilidad.
+- [comparacion_10.csv] (significado similar, 0.883)
+  - evaluación: Mi SLO es 99.9% mensual: calcula cuántos minutos de caída me permite al mes y explica qué es el presupuesto de error.
+  - entrenamiento: Si todos estos servicios deben estar arriba para que mi sistema opere: almacenamiento de objetos (99.99%), cola de mensajes (99.97%), servidor web (99.95%), ¿qué disponibilidad resulta?
+- [comparacion_10.csv] (significado similar, 0.886)
+  - evaluación: Mi SLO es 99.9% mensual: calcula cuántos minutos de caída me permite al mes y explica qué es el presupuesto de error.
+  - entrenamiento: Mi aplicación necesita que funcionen a la vez almacenamiento de objetos (99%), servidor web (99.6%). ¿Qué disponibilidad total puedo esperar?
+- [comparacion_10.csv] (significado similar, 0.883)
+  - evaluación: Mi SLO es 99.9% mensual: calcula cuántos minutos de caída me permite al mes y explica qué es el presupuesto de error.
+  - entrenamiento: Mi aplicación necesita que funcionen a la vez servidor web (99.5%), base de datos (99.6%), almacenamiento de objetos (99.99%). ¿Qué disponibilidad total puedo esperar?
+- [comparacion_10.csv] (significado similar, 0.901)
+  - evaluación: Mi SLO es 99.9% mensual: calcula cuántos minutos de caída me permite al mes y explica qué es el presupuesto de error.
+  - entrenamiento: Mis nodos redundantes e independientes tienen 99.95%, 99.2% y 99.8%. ¿Qué SLA efectivo ofrece el conjunto?
+- [comparacion_10.csv] (significado similar, 0.901)
+  - evaluación: Mi SLO es 99.9% mensual: calcula cuántos minutos de caída me permite al mes y explica qué es el presupuesto de error.
+  - entrenamiento: Mis nodos redundantes e independientes tienen 99.99% y 98.5%. ¿Qué SLA efectivo ofrece el conjunto?
+- [comparacion_10.csv] (significado similar, 0.901)
+  - evaluación: Mi SLO es 99.9% mensual: calcula cuántos minutos de caída me permite al mes y explica qué es el presupuesto de error.
+  - entrenamiento: Mis nodos redundantes e independientes tienen 99.999%, 99.99% y 99.95%. ¿Qué SLA efectivo ofrece el conjunto?
+- [comparacion_10.csv] (significado similar, 0.881)
+  - evaluación: Mi SLO es 99.9% mensual: calcula cuántos minutos de caída me permite al mes y explica qué es el presupuesto de error.
+  - entrenamiento: Registré 150 minutos de indisponibilidad durante un día. ¿A qué porcentaje de disponibilidad corresponde?
+- [comparacion_10.csv] (significado similar, 0.898)
+  - evaluación: Mi SLO es 99.9% mensual: calcula cuántos minutos de caída me permite al mes y explica qué es el presupuesto de error.
+  - entrenamiento: Calcula la disponibilidad de caché (99.99%), API (99.6%), balanceador (99.97%) conectados en serie y cuéntame qué es un SLO.
+- [comparacion_10.csv] (significado similar, 0.887)
+  - evaluación: Mi SLO es 99.9% mensual: calcula cuántos minutos de caída me permite al mes y explica qué es el presupuesto de error.
+  - entrenamiento: Calcula la disponibilidad de nodos independientes en paralelo con 99% y 98.5%; además, aclárame qué es el RTO.
+- [comparacion_10.csv] (significado similar, 0.897)
+  - evaluación: Mi SLO es 99.9% mensual: calcula cuántos minutos de caída me permite al mes y explica qué es el presupuesto de error.
+  - entrenamiento: Calcula la disponibilidad de nodos independientes en paralelo con 99.6%, 99.99% y 99%; además, aclárame qué es un SLI.
+- [comparacion_10.csv] (significado similar, 0.909)
+  - evaluación: Mi SLO es 99.9% mensual: calcula cuántos minutos de caída me permite al mes y explica qué es el presupuesto de error.
+  - entrenamiento: Calcula la disponibilidad de nodos independientes en paralelo con 99.5% y 98.5%; además, aclárame qué es un SLO.
+- [comparacion_10.csv] (significado similar, 0.896)
+  - evaluación: Mi SLO es 99.9% mensual: calcula cuántos minutos de caída me permite al mes y explica qué es el presupuesto de error.
+  - entrenamiento: Calcula la disponibilidad de nodos independientes en paralelo con 99.7%, 99.95% y 98.5%; además, aclárame qué es un SLI.
+- [comparacion_10.csv] (significado similar, 0.884)
+  - evaluación: Mi SLO es 99.9% mensual: calcula cuántos minutos de caída me permite al mes y explica qué es el presupuesto de error.
+  - entrenamiento: Calcula la disponibilidad de nodos independientes en paralelo con 98.5%, 99.6% y 99.7%; además, aclárame qué es el RTO.
+- [comparacion_10.csv] (significado similar, 0.895)
+  - evaluación: Mi SLO es 99.9% mensual: calcula cuántos minutos de caída me permite al mes y explica qué es el presupuesto de error.
+  - entrenamiento: Si mi servicio promete 99.999% de uptime, ¿cuánta inactividad acepta por año? Y de paso explícame qué es la disponibilidad de un servicio.
+- [comparacion_10.csv] (significado similar, 0.918)
+  - evaluación: Mi SLO es 99.9% mensual: calcula cuántos minutos de caída me permite al mes y explica qué es el presupuesto de error.
+  - entrenamiento: Si mi servicio promete 99.5% de uptime, ¿cuánta inactividad acepta por año? Y de paso explícame qué es un SLO.
+- [comparacion_10.csv] (significado similar, 0.889)
+  - evaluación: Mi SLO es 99.9% mensual: calcula cuántos minutos de caída me permite al mes y explica qué es el presupuesto de error.
+  - entrenamiento: Si mi servicio promete 99.8% de uptime, ¿cuánta inactividad acepta por semana? Y de paso explícame qué es la disponibilidad de un servicio.
+- [comparacion_10.csv] (significado similar, 0.887)
+  - evaluación: Mi SLO es 99.9% mensual: calcula cuántos minutos de caída me permite al mes y explica qué es el presupuesto de error.
+  - entrenamiento: Si mi servicio promete 99.99% de uptime, ¿cuánta inactividad acepta por año? Y de paso explícame qué significan los «nueves» de disponibilidad.
+- [comparacion_10.csv] (significado similar, 0.898)
+  - evaluación: Mi SLO es 99.9% mensual: calcula cuántos minutos de caída me permite al mes y explica qué es el presupuesto de error.
+  - entrenamiento: Si mi servicio promete 98% de uptime, ¿cuánta inactividad acepta por mes? Y de paso explícame qué consecuencias tiene incumplir un SLA.
+- [comparacion_10.csv] (significado similar, 0.899)
+  - evaluación: Mi SLO es 99.9% mensual: calcula cuántos minutos de caída me permite al mes y explica qué es el presupuesto de error.
+  - entrenamiento: Si mi servicio promete 99.8% de uptime, ¿cuánta inactividad acepta por mes? Y de paso explícame qué es la disponibilidad de un servicio.
+- [comparacion_10.csv] (significado similar, 0.894)
+  - evaluación: Mi SLO es 99.9% mensual: calcula cuántos minutos de caída me permite al mes y explica qué es el presupuesto de error.
+  - entrenamiento: Si mi servicio promete 99% de uptime, ¿cuánta inactividad acepta por día? Y de paso explícame qué es un SLI.
+- [comparacion_10.csv] (significado similar, 0.883)
+  - evaluación: Mi SLO es 99.9% mensual: calcula cuántos minutos de caída me permite al mes y explica qué es el presupuesto de error.
+  - entrenamiento: Si mi servicio promete 99.99% de uptime, ¿cuánta inactividad acepta por día? Y de paso explícame qué significan los «nueves» de disponibilidad.
+- [comparacion_10.csv] (significado similar, 0.917)
+  - evaluación: Mi SLO es 99.9% mensual: calcula cuántos minutos de caída me permite al mes y explica qué es el presupuesto de error.
+  - entrenamiento: Tuve 60 minutos de caída en un día: ¿qué disponibilidad logré? También quiero saber qué es un SLO.
+- [comparacion_10.csv] (significado similar, 0.9)
+  - evaluación: Mi SLO es 99.9% mensual: calcula cuántos minutos de caída me permite al mes y explica qué es el presupuesto de error.
+  - entrenamiento: Tuve 15 minutos de caída en una semana: ¿qué disponibilidad logré? También quiero saber qué es el RTO.
+- [comparacion_10.csv] (significado similar, 0.896)
+  - evaluación: Mi SLO es 99.9% mensual: calcula cuántos minutos de caída me permite al mes y explica qué es el presupuesto de error.
+  - entrenamiento: Tuve 4 minutos de caída en un día: ¿qué disponibilidad logré? También quiero saber qué es el RTO.
+- [comparacion_10.csv] (significado similar, 0.918)
+  - evaluación: Mi SLO es 99.9% mensual: calcula cuántos minutos de caída me permite al mes y explica qué es el presupuesto de error.
+  - entrenamiento: Calcula el SLA en serie de 105% y 99.9%, y explica qué es un SLO.
+- [comparacion_10.csv] (significado similar, 0.892)
+  - evaluación: Mi SLO es 99.9% mensual: calcula cuántos minutos de caída me permite al mes y explica qué es el presupuesto de error.
+  - entrenamiento: Quiero la disponibilidad de dos servicios en serie, de 120% y 99.5%, y también qué es un SLI.
+- [comparacion_10.csv] (significado similar, 0.891)
+  - evaluación: Mi SLO es 99.9% mensual: calcula cuántos minutos de caída me permite al mes y explica qué es el presupuesto de error.
+  - entrenamiento: Calcula el SLA en serie de -5% y 99%, y explica qué es un SLA.
+- [comparacion_10.csv] (significado similar, 0.895)
+  - evaluación: Mi SLO es 99.9% mensual: calcula cuántos minutos de caída me permite al mes y explica qué es el presupuesto de error.
+  - entrenamiento: Tuve 2000 minutos de caída en un día, ¿qué disponibilidad logré? Explícame qué es el RTO.
+- [comparacion_10.csv] (significado similar, 0.891)
+  - evaluación: Mi SLO es 99.9% mensual: calcula cuántos minutos de caída me permite al mes y explica qué es el presupuesto de error.
+  - entrenamiento: Mi sistema estuvo caído 10 minutos en un siglo, ¿qué disponibilidad es? Cuéntame qué es un SLI.
+- [comparacion_10.csv] (significado similar, 0.911)
+  - evaluación: Mi SLO es 99.9% mensual: calcula cuántos minutos de caída me permite al mes y explica qué es el presupuesto de error.
+  - entrenamiento: Calcula el SLA en paralelo de 99.9% y 130% e indica qué es un SLO.
+- [comparacion_10.csv] (significado similar, 0.904)
+  - evaluación: Mi SLO es 99.9% mensual: calcula cuántos minutos de caída me permite al mes y explica qué es el presupuesto de error.
+  - entrenamiento: Quiero el uptime de una caída de -30 minutos en un mes y que me expliques qué es un SLA.
+- [comparacion_10.csv] (significado similar, 0.889)
+  - evaluación: ¿Qué algoritmo usa AWS KMS para cifrar las llaves de datos?
+  - entrenamiento: ¿Qué factores influyen en las responsabilidades de un cliente de AWS?
+- [comparacion_10.csv] (significado similar, 0.904)
+  - evaluación: ¿Qué algoritmo usa AWS KMS para cifrar las llaves de datos?
+  - entrenamiento: ¿Qué componentes opera y controla AWS según el modelo?
+- [comparacion_10.csv] (significado similar, 0.904)
+  - evaluación: ¿Qué algoritmo usa AWS KMS para cifrar las llaves de datos?
+  - entrenamiento: ¿Quién debe aplicar parches al sistema operativo invitado en AWS?
+- [comparacion_10.csv] (significado similar, 0.908)
+  - evaluación: ¿Qué algoritmo usa AWS KMS para cifrar las llaves de datos?
+  - entrenamiento: ¿Quién configura el firewall de grupos de seguridad en AWS?
+- [comparacion_10.csv] (significado similar, 0.887)
+  - evaluación: ¿Qué algoritmo usa AWS KMS para cifrar las llaves de datos?
+  - entrenamiento: ¿Quién protege la seguridad física de las instalaciones del centro de datos en AWS?
+- [comparacion_10.csv] (significado similar, 0.881)
+  - evaluación: ¿Qué algoritmo usa AWS KMS para cifrar las llaves de datos?
+  - entrenamiento: ¿Qué le recomienda AWS al cliente para planificar su estrategia de seguridad y cumplimiento?
+- [comparacion_10.csv] (significado similar, 0.882)
+  - evaluación: ¿Qué algoritmo usa AWS KMS para cifrar las llaves de datos?
+  - entrenamiento: ¿Cómo define NIST el modelo de servicio IaaS?
+- [comparacion_10.csv] (significado similar, 0.882)
+  - evaluación: ¿Qué algoritmo usa AWS KMS para cifrar las llaves de datos?
+  - entrenamiento: ¿Qué es SaaS según NIST?
+- [comparacion_10.csv] (significado similar, 0.896)
+  - evaluación: ¿Qué algoritmo usa AWS KMS para cifrar las llaves de datos?
+  - entrenamiento: ¿Cómo se aplican permisos de mínimo privilegio con políticas de IAM en AWS?
+- [comparacion_10.csv] (significado similar, 0.898)
+  - evaluación: ¿Qué algoritmo usa AWS KMS para cifrar las llaves de datos?
+  - entrenamiento: ¿Por qué se recomiendan credenciales temporales frente a llaves de larga duración en AWS?
+- [comparacion_10.csv] (significado similar, 0.91)
+  - evaluación: ¿Qué algoritmo usa AWS KMS para cifrar las llaves de datos?
+  - entrenamiento: ¿Qué deben usar las cargas de trabajo para acceder a AWS?
+- [comparacion_10.csv] (significado similar, 0.881)
+  - evaluación: ¿Qué algoritmo usa AWS KMS para cifrar las llaves de datos?
+  - entrenamiento: ¿Cómo se configura Kerberos en un dominio de Active Directory?
+- [comparacion_10.csv] (significado similar, 0.881)
+  - evaluación: ¿Qué algoritmo usa AWS KMS para cifrar las llaves de datos?
+  - entrenamiento: ¿Cómo funciona RBAC en Kubernetes?
+- [comparacion_10.csv] (significado similar, 0.888)
+  - evaluación: ¿Qué algoritmo usa AWS KMS para cifrar las llaves de datos?
+  - entrenamiento: ¿Cómo se cifra un disco en Linux con LUKS?
+- [comparacion_10.csv] (significado similar, 0.893)
+  - evaluación: ¿Qué algoritmo usa AWS KMS para cifrar las llaves de datos?
+  - entrenamiento: ¿Qué es el cifrado homomórfico?

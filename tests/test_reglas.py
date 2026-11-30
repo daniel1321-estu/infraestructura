@@ -22,6 +22,9 @@ def tipo(q):
     ("¿Cuántos nueves son 5 minutos de caída al mes?", "tool"),
     ("Calcula el SLA de dos servidores de 99.95% en paralelo y explica por qué mejora", "rag_tool"),
     ("¿Qué significa 99.9% de disponibilidad?", "rag_tool"),
+    ("¿Qué es un SLA de 99.9%?", "rag"),                       # decisión errónea corregida (traza T11)
+    ("¿Qué es la disponibilidad del 99.99%?", "rag"),
+    ("¿Cuánto downtime permite un SLA de 99.9%?", "tool"),    # sigue siendo cálculo
     ("¿Quién ganó el mundial?", None),
     ("Recomiéndame una receta", None),
 ])

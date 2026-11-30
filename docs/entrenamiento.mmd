@@ -1,0 +1,12 @@
+flowchart LR
+    C[Corpus: 17 documentos<br/>AWS, Azure, GCP, NIST,<br/>Google SRE, Saltzer] --> CH[Fragmentos y embeddings<br/>Chroma]
+    F[Facetas por partición<br/>entrenamiento, evaluación,<br/>comparación] --> G
+    CH --> G[Generación con modelo profesor<br/>gpt-oss-120b sobre el pipeline real]
+    G --> V[Validador estricto<br/>citas, números, términos]
+    V --> J[Juez automático<br/>+ auditoría humana]
+    J --> X{Verificador de fuga<br/>exacto, Jaccard, embeddings}
+    X -->|retira similares| DS[(train.jsonl<br/>124 ejemplos)]
+    DS --> L[QLoRA con Unsloth<br/>Colab T4, r=16, 3 épocas]
+    L --> GG[Fusión y GGUF Q4_K_M]
+    GG --> S[Servicio en VPS<br/>llama.cpp]
+    BASE[Qwen2.5-1.5B-Instruct base<br/>GGUF Q4_K_M] -.comparación 10 preguntas.-> S
