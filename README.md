@@ -1,4 +1,4 @@
-# Agente de IA para Infraestructura de TI (Ruta 1: fine-tuning)
+﻿# Agente de IA para Infraestructura de TI (Ruta 1: fine-tuning)
 
 Agente de Telegram que responde sobre **modelo de responsabilidad compartida**, **SLA compuesto y disponibilidad** e
 **IAM y principio de menor privilegio**. Combina RAG sobre un corpus de documentos oficiales, una herramienta propia
@@ -312,7 +312,7 @@ docker compose run --rm agent python -m scripts.comparar_modelos \
   --ajustado http://llm:8080/v1 --base http://llm_base:8080/v1 --salida docs/vps_comparacion
 ```
 
-Los modelos `.gguf` no se suben al repositorio (`models/` está en `.gitignore`). Se descargan con `bash deploy/descargar_modelos.sh` (ajustado desde el Release `v1.0` del repositorio y base desde Hugging Face) y quedan en `models/modelo-ajustado.gguf` y `models/modelo-base.gguf`.
+Los modelos `.gguf` no se suben al repositorio (`models/` está en `.gitignore`). Se descargan con `bash deploy/descargar_modelos.sh` (ajustado desde el Release `v1` del repositorio y base desde Hugging Face) y quedan en `models/modelo-ajustado.gguf` y `models/modelo-base.gguf`.
 
 ## 12. Estructura del repositorio
 

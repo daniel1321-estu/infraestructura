@@ -6,7 +6,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p models
 
-AJUSTADO_URL="${AJUSTADO_URL:-https://github.com/daniel1321-estu/infraestructura/releases/download/v1.0/modelo-ajustado.gguf}"
+AJUSTADO_URL="${AJUSTADO_URL:-https://github.com/daniel1321-estu/infraestructura/releases/download/v1/modelo-ajustado.gguf}"
 BASE_URL="${BASE_URL:-https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/main/qwen2.5-1.5b-instruct-q4_k_m.gguf}"
 
 bajar() {  # bajar <url> <destino>
